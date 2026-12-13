@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Претензиум — конструктор претензий для возврата товаров с маркетплейсов</title>
+<meta name="description" content="Претензия за пять минут — без юристов и лишних нервов. Бесплатный конструктор досудебной претензии по ЗоЗПП с учётом поправок 2026 года, контролем сроков и расчётом неустойки.">
+<meta property="og:title" content="Претензиум — претензия за пять минут">
+<meta property="og:description" content="Конструктор претензий для возврата товаров с маркетплейсов. Данные обрабатываются только внутри страницы и никуда не отправляются.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3c2413">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2d393'/%3E%3Cstop offset='1' stop-color='%23b9823a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23553418' stroke-width='2.2'/%3E%3Cg fill='%23331d0e' stroke='%23331d0e' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 14v34M22 49h20' stroke-width='3.6'/%3E%3Cpath d='M15 26l34-6' stroke-width='3.6'/%3E%3Cpath d='M16 26l-5 12h10z' stroke-width='2'/%3E%3Cpath d='M48 20l-5 12h10z' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --espresso-dark:#2b190c;
+    --espresso:#3f2614;
+    --espresso-mid:#5b3920;
+    --gold:#d99f43;
+    --gold-light:#f0ca7d;
+    --gold-deep:#b57b28;
+    --gold-ink:#211206;
+    --cream:#fff8ec;
+    --sand:#dfd0ba;
+    --bg:#f6f0e4;
+    --card:#fffdf9;
+    --t:#2c1d11;
+    --m:#6e5b48;
+    --line:#dfd2be;
+    --line-strong:#cbb89b;
+    --err:#b91c1c;
+    --ok:#166534;
+    --warn-bg:#fff5dc;
+    --warn-line:#e2a83c;
+    --warn-t:#633608;
+    --info-bg:#fbf5e6;
+    --info-line:#e3cb9b;
+    --info-t:#543613;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--t);
+    line-height:1.55;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  a{color:var(--gold-deep)}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+
+  /* Верхняя панель навигации */
+  header{
+    background:rgba(39,23,12,.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(235,198,134,.18);
+    position:sticky;top:0;z-index:20;
+    color:var(--cream);
+  }
+  header .wrap{
+    max-width:1040px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding-top:10px;padding-bottom:10px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;margin:0;
+    font-size:17px;font-weight:800;letter-spacing:-.01em;
+    background:none;border:0;padding:0;cursor:pointer;color:var(--cream);
+  }
+  .brand svg{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+  nav{display:flex;gap:6px;align-items:center}
+  nav button{
+    background:transparent;border:1px solid transparent;
+    padding:8px 14px;border-radius:999px;cursor:pointer;
+    font-size:13.5px;font-weight:600;color:var(--sand);
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  nav button:hover{background:rgba(255,245,225,.08);color:var(--cream)}
+  nav button.active{
+    background:rgba(233,185,95,.16);
+    border-color:rgba(233,185,95,.42);
+    color:var(--gold-light);
+  }
+  .count{
+    display:inline-block;min-width:20px;padding:1px 6px;margin-left:6px;
+    border-radius:999px;background:linear-gradient(180deg,#ecc16b,#c88f3b);
+    color:var(--gold-ink);font-size:11.5px;font-weight:800;text-align:center;
+  }
+
+  /* HERO-БАННЕР В СТИЛЕ «ПРЕТЕНЗИУМ» */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse 68% 90% at 72% 45%, #734d2d 0%, #52331c 45%, #382111 100%);
+    color:var(--cream);
+    padding:42px 0 58px;
+    border-bottom:1px solid rgba(235,198,134,.22);
+    box-shadow:0 12px 38px rgba(43,25,12,.18);
+  }
+  .hero-stars{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;user-select:none;
+  }
+  .hero-stars .tw{animation:twinkle 4.4s ease-in-out infinite}
+  .hero-stars .tw2{animation:twinkle 5.8s ease-in-out infinite 1.4s}
+  .hero-stars .tw3{animation:twinkle 3.9s ease-in-out infinite 2.5s}
+  @keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.hero-stars .tw,.hero-stars .tw2,.hero-stars .tw3{animation:none}}
+
+  .hero-in{
+    position:relative;z-index:2;
+    max-width:860px;margin:0 auto;padding:0 18px;
+    text-align:center;
+  }
+  .hero-logo{
+    display:inline-flex;align-items:center;gap:18px;
+    text-align:left;margin-bottom:30px;
+  }
+  .hero-logo svg{
+    width:64px;height:64px;flex:none;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.4));
+  }
+  .hero-logo-title{
+    font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.05;
+    letter-spacing:-.02em;color:#fffaf0;
+    text-shadow:0 4px 18px rgba(17,8,2,.45);
+  }
+  .hero-logo-sub{
+    font-size:14.5px;font-weight:500;color:#d8c3a6;margin-top:4px;
+  }
+  .hero h1{
+    margin:0 auto 18px;max-width:780px;
+    font-size:clamp(26px,4.6vw,44px);
+    font-weight:900;line-height:1.18;letter-spacing:-.02em;
+    color:#fffaf0;
+    text-shadow:0 4px 20px rgba(17,8,2,.48);
+  }
+  .hero-dots{
+    display:flex;justify-content:center;align-items:center;gap:10px;
+    margin:0 0 18px;
+  }
+  .hero-dots button{
+    width:10px;height:10px;padding:0;border:0;border-radius:999px;cursor:pointer;
+    background:rgba(255,236,204,.34);
+    transition:transform .2s,background .2s,box-shadow .2s;
+  }
+  .hero-dots button:hover{background:rgba(255,236,204,.65)}
+  .hero-dots button.on{
+    background:#e9b355;
+    transform:scale(1.18);
+    box-shadow:0 0 12px rgba(233,179,85,.7);
+  }
+  .hero-desc{
+    max-width:650px;min-height:66px;
+    margin:0 auto 24px;
+    font-size:14.5px;line-height:1.65;font-weight:500;
+    color:#e9dac5;
+  }
+  .hero-pills{
+    display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+    margin:0 0 28px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 17px;border-radius:999px;
+    background:rgba(255,244,224,.07);
+    border:1px solid rgba(235,198,134,.36);
+    backdrop-filter:blur(4px);
+    font-size:13px;font-weight:600;color:#f5e9d6;
+    white-space:nowrap;
+  }
+  .pill svg{width:16px;height:16px;flex:none}
+  .hero-cta-row{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cta-gold{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 32px;border-radius:13px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#eab95f 0%,#c48b3b 100%);
+    color:var(--gold-ink);font-size:15.5px;font-weight:800;
+    box-shadow:0 10px 26px rgba(18,9,2,.38),inset 0 1px 0 rgba(255,247,222,.5);
+    transition:transform .15s,filter .15s,box-shadow .15s;
+  }
+  .cta-gold:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 12px 30px rgba(18,9,2,.45),inset 0 1px 0 rgba(255,247,222,.6)}
+  .cta-gold:active{transform:translateY(0)}
+  .hero-sample{
+    font-size:13px;color:#d6c0a2;margin:0;
+  }
+  .hero-sample button{
+    background:none;border:0;padding:0;cursor:pointer;
+    color:var(--gold-light);text-decoration:underline;text-underline-offset:3px;font-weight:600;
+  }
+  .hero-sample button:hover{color:#fff3d1}
+
+  /* ОСНОВНАЯ ОБЛАСТЬ */
+  main{padding:28px 18px 64px}
+  .anchor{scroll-margin-top:74px}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:26px;
+    box-shadow:0 6px 24px rgba(56,33,17,.06);
+    margin-bottom:16px;
+  }
+  .card h2{margin:0 0 6px;font-size:21px;font-weight:800;line-height:1.25;color:var(--t)}
+  .lead{color:var(--m);margin:0 0 20px;font-size:14px;font-weight:500}
+  .linkbtn{background:none;border:0;padding:0;color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit;font-weight:600}
+
+  /* ШАГИ */
+  .stepper{list-style:none;display:flex;gap:8px;margin:0 0 18px;padding:0}
+  .stepper li{flex:1;min-width:0}
+  .stepper button{
+    width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;
+    color:var(--m);font-size:12.5px;font-weight:600;
+  }
+  .stepper button:disabled{cursor:default;opacity:.75}
+  .stepper .bar{display:block;height:7px;border-radius:999px;background:#e5d9c5;margin-bottom:6px;transition:background .2s}
+  .stepper .done .bar{background:linear-gradient(90deg,#e1aa4d,#bd822c)}
+  .stepper .cur button{color:var(--espresso);font-weight:800}
+  .stepper .lbl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ПОЛЯ ФОРМЫ */
+  .field{margin-bottom:18px}
+  .field .l{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--t)}
+  .field .req{color:var(--err)}
+  .field .hint{font-size:12.5px;color:var(--m);margin-top:5px;line-height:1.45}
+  input[type=text],input[type=date],input[type=tel],input[type=email],select,textarea{
+    width:100%;padding:11px 13px;border:1px solid var(--line-strong);border-radius:11px;
+    font:inherit;font-size:14.5px;background:#fff;color:var(--t);min-height:46px;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  textarea{resize:vertical}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--gold-deep);
+    box-shadow:0 0 0 3px rgba(217,159,67,.28);
+  }
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;
+    padding:11px 14px;border:1px solid var(--line);border-radius:11px;
+    margin-bottom:7px;cursor:pointer;font-size:14px;background:#fff;
+    transition:border-color .15s,background .15s;
+  }
+  .opt:hover{border-color:var(--gold)}
+  .opt:has(input:checked){border-color:var(--gold-deep);background:#fdf6e6}
+  .opt input{margin:3px 0 0;flex:none;width:17px;height:17px;accent-color:var(--gold-deep)}
+  .opt small{display:block;color:var(--m);font-size:12.5px;margin-top:2px;font-weight:500}
+  .err{color:var(--err);font-size:12.5px;font-weight:600;margin-top:5px}
+  .err:empty{display:none}
+  .invalid input[type=text],.invalid input[type=date],.invalid input[type=tel],.invalid input[type=email],.invalid select,.invalid textarea{border-color:var(--err)}
+  .invalid .opt{border-color:#e8a8a8}
+
+  .warn,.info,.okbox{padding:12px 14px;border-radius:11px;font-size:13.5px;margin-bottom:16px;border:1px solid;line-height:1.5}
+  .warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-t)}
+  .info{background:var(--info-bg);border-color:var(--info-line);color:var(--info-t)}
+  .okbox{background:#eff8f1;border-color:#b6dcb9;color:#184c28}
+  .guide-list{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.5}
+  .guide-list li{margin-bottom:4px}
+  .guide-no{margin-top:8px;padding-top:8px;border-top:1px dashed var(--info-line);font-size:12.5px;color:var(--m)}
+  .chips-lbl{font-size:12.5px;font-weight:600;color:var(--m);margin:0 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{
+    background:#fbf4e4;border:1px solid #dfc58e;color:#4f320f;
+    border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .chip:hover{background:#f5e4be;border-color:var(--gold-deep)}
+  .legal-prev{
+    margin-top:8px;padding:10px 13px;border-radius:10px;
+    background:#fbf6ea;border:1px solid #e5cfa2;font-size:13px;line-height:1.5;color:#4a3014;
+  }
+  .legal-prev b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--gold-deep);margin-bottom:3px}
+
+  /* Плашка согласия на обработку ПДн и модальное окно */
+  .pd-bar{
+    background:linear-gradient(135deg,#fffcf5 0%,#f9efdc 100%);
+    border:1.5px solid #dec390;border-radius:var(--r);
+    padding:16px 18px;margin-bottom:18px;
+    box-shadow:0 4px 18px rgba(56,33,17,.07);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .pd-bar.invalid{border-color:var(--err);box-shadow:0 0 0 3px rgba(185,28,28,.12)}
+  .pd-row{display:flex;gap:12px;align-items:flex-start}
+  .pd-ico{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    background:linear-gradient(145deg,#f0cf8c,#c2893b);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(181,123,40,.22);
+  }
+  .pd-body{flex:1;min-width:0}
+  .pd-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--t);line-height:1.45}
+  .pd-check input{margin:3px 0 0;width:18px;height:18px;flex:none;accent-color:var(--gold-deep);cursor:pointer}
+  .pd-meta{margin:6px 0 0 28px;font-size:12.5px;color:var(--m);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+  .pd-bar .err{margin:6px 0 0 28px}
+  .subhead{
+    margin:22px 0 12px;padding-top:16px;border-top:1px dashed var(--line-strong);
+    font-size:14px;font-weight:800;color:var(--espresso);
+  }
+  .subhead small{display:block;font-weight:500;font-size:12.5px;color:var(--m);margin-top:2px}
+  dialog.pd-modal{max-width:620px;padding:0;overflow:hidden}
+  .pd-m-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:18px 22px;background:linear-gradient(135deg,#3f2614,#5b3920);color:var(--cream);
+  }
+  .pd-m-head h3{margin:0;font-size:17px;font-weight:800}
+  .pd-close{
+    background:rgba(255,248,236,.14);border:1px solid rgba(255,248,236,.28);color:var(--cream);
+    width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:20px;line-height:1;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .pd-close:hover{background:rgba(255,248,236,.24)}
+  .pd-m-body{padding:20px 22px;max-height:62vh;overflow-y:auto;font-size:13.5px;line-height:1.6}
+  .pd-m-body h4{margin:14px 0 6px;font-size:14px;font-weight:800;color:var(--espresso)}
+  .pd-m-body h4:first-child{margin-top:0}
+  .pd-m-body p{margin:0 0 10px;font-size:13.5px}
+  .pd-m-body ul{margin:0 0 10px;padding-left:20px}
+  .pd-m-body li{margin-bottom:4px}
+  .pd-m-foot{
+    display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+    padding:14px 22px;background:#f8f1e4;border-top:1px solid var(--line);
+  }
+
+  .navrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .saved{font-size:12.5px;color:var(--m);text-align:center;flex:1;font-weight:500}
+  .btn{
+    padding:10px 18px;border-radius:11px;border:1px solid var(--line-strong);
+    background:var(--card);color:var(--t);cursor:pointer;min-height:44px;
+    font-size:14px;font-weight:600;
+    transition:background .15s,border-color .15s,transform .12s,filter .15s;
+  }
+  .btn:hover{background:#f9f2e4;border-color:var(--gold-deep)}
+  .btn.primary{
+    background:linear-gradient(180deg,#eab95f 0%,#c48b3b 100%);
+    color:var(--gold-ink);border-color:#b67c2c;font-weight:800;
+    box-shadow:0 4px 14px rgba(181,123,40,.24),inset 0 1px 0 rgba(255,247,222,.45);
+  }
+  .btn.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn.danger{color:var(--err)}
+  .btn.danger:hover{background:#fef2f2;border-color:#e5a3a3}
+  .btn.sm{padding:6px 13px;min-height:36px;font-size:13px}
+  .btn:disabled{opacity:.42;cursor:default;transform:none;filter:none}
+
+  /* РЕЗУЛЬТАТ */
+  .res-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .res-head h2{margin:0;font-size:22px;font-weight:800}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .track{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .track label{font-weight:700;font-size:13.5px}
+  .track input{width:auto}
+  .track .res{font-size:14px}
+  .sheet{
+    background:#fff;color:#000;padding:38px 42px;border-radius:8px;
+    border:1px solid var(--line);
+    box-shadow:0 8px 28px rgba(56,33,17,.12);
+    font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.5;
+    margin-bottom:18px;overflow-wrap:anywhere;
+  }
+  .sheet .r{margin:0 0 2px 45%;text-indent:0;text-align:left}
+  .sheet h3{text-align:center;font-size:20px;margin:22px 0 2px;letter-spacing:2px}
+  .sheet .sub{text-align:center;margin:0 0 18px;font-style:italic;text-indent:0}
+  .sheet p{margin:0 0 10px;text-align:justify;text-indent:1.25cm}
+  .sheet ol{margin:0 0 10px;padding-left:1.9cm}
+  .sheet ol li{text-align:justify;margin-bottom:4px}
+  .sheet .sig{margin-top:26px;text-indent:0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sheet .lbl{font-weight:bold;text-indent:0}
+  ol.steps{padding-left:22px;margin:8px 0 0;font-size:14px}
+  ol.steps li{margin-bottom:9px}
+
+  /* ИСТОРИЯ */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 14px;text-align:center;box-shadow:0 4px 16px rgba(56,33,17,.05);
+  }
+  .stat b{display:block;font-size:28px;font-weight:900;color:var(--gold-deep);line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--m);font-weight:600}
+  .h-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 18px;margin-bottom:12px;box-shadow:0 4px 16px rgba(56,33,17,.05);
+  }
+  .h-top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .h-item small{color:var(--m);font-weight:500}
+  .h-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .h-ctl select,.h-ctl input[type=date]{width:auto;min-height:38px;padding:6px 10px;font-size:13.5px}
+  .h-ctl label{font-size:13px;color:var(--m);font-weight:600}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .badge.wait{background:#fdf2d6;color:#784a0c;border:1px solid #ebcf8c}
+  .badge.late{background:#fee2e2;color:#991b1b;border:1px solid #f5bcbc}
+  .badge.ok{background:#dcfce7;color:#14532d;border:1px solid #a7e3bc}
+  .badge.none{background:#efe7da;color:var(--m)}
+  .pen{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #f5c2c2;color:#7f1d1d}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+  .disc{font-size:12px;color:var(--m);text-align:center;margin-top:28px;line-height:1.55}
+
+  dialog{
+    border:1px solid var(--line);border-radius:16px;padding:24px;
+    max-width:430px;width:calc(100% - 32px);
+    background:var(--card);color:var(--t);
+    box-shadow:0 16px 48px rgba(32,18,7,.32);
+  }
+  dialog::backdrop{background:rgba(30,17,7,.55);backdrop-filter:blur(2px)}
+  dialog p{margin:0 0 20px;font-size:14.5px}
+  dialog .navrow{justify-content:flex-end}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
+    background:var(--espresso-dark);color:var(--cream);
+    border:1px solid rgba(235,198,134,.35);
+    padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;
+    z-index:30;max-width:calc(100% - 32px);
+    box-shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+
+  @media(max-width:640px){
+    .hero{padding:28px 0 42px}
+    .hero-logo{gap:12px;margin-bottom:22px}
+    .hero-logo svg{width:50px;height:50px}
+    .hero-logo-sub{font-size:12.5px}
+    .hero-desc{min-height:0;font-size:13.5px}
+    .pill{font-size:12px;padding:7px 13px}
+    .card{padding:18px 16px}
+    .sheet{padding:20px 16px;font-size:14px}
+    .sheet .r{margin-left:15%}
+    .stepper .lbl{display:none}
+    .stepper .cur .lbl{display:block}
+    .actions .btn{flex:1 1 46%}
+  }
+  @media print{
+    header,.hero,.no-print,#v-wizard,#v-history,.disc,dialog,.toast{display:none!important}
+    body{background:#fff;font-family:"Times New Roman",Times,serif}
+    main{padding:0}.wrap{max-width:none;padding:0}
+    .sheet{box-shadow:none;border:0;padding:0;font-size:12pt;border-radius:0;margin:0}
+    .sheet p,.sheet li{orphans:3;widows:3}
+    .sheet .sig{break-inside:avoid}
+    @page{size:A4;margin:20mm 15mm 20mm 30mm}
+  }
+</style>
+</head>
+<body>
+<header class="no-print"><div class="wrap">
+  <button type="button" class="brand" id="logoHome" aria-label="Претензиум — на главную">
+    <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d598"/><stop offset="1" stop-color="#b8813a"/></linearGradient></defs>
+      <rect width="64" height="64" rx="15" fill="url(#lg1)"/>
+      <rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="#5c3919" stroke-width="2.2"/>
+      <g fill="#311c0d" stroke="#311c0d" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 14v34M21 49h22" stroke-width="3.6"/>
+        <path d="M14 27l36-7" stroke-width="3.6"/>
+        <path d="M16 26.5l-5.5 13h11z" stroke-width="1.8"/>
+        <path d="M48 20.5l-5.5 13h11z" stroke-width="1.8"/>
+      </g>
+    </svg>
+    <span>Претензиум</span>
+  </button>
+  <nav aria-label="Разделы">
+    <button type="button" data-view="wizard" class="active">Создать претензию</button>
+    <button type="button" data-view="history">Мои претензии<span class="count" id="histCount" hidden></span></button>
+  </nav>
+</div></header>
+
+<!-- HERO -->
+<section class="hero no-print" id="hero">
+  <svg class="hero-stars" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe7ad" stop-opacity="1"/><stop offset="100%" stop-color="#ffe7ad" stop-opacity="0"/></radialGradient>
+      <g id="st4"><path d="M0-9 L2.2-2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2-2.2 Z" fill="#f7d589"/></g>
+      <g id="st6"><path d="M0-8 L1.3-2 L7-4 L2.2 0 L7 4 L1.3 2 L0 8 L-1.3 2 L-7 4 L-2.2 0 L-7-4 L-1.3-2 Z" fill="#f7d589"/></g>
+    </defs>
+    <!-- Мягкие световые блики -->
+    <circle cx="90" cy="40" r="14" fill="url(#sg)" opacity=".35"/>
+    <circle cx="775" cy="18" r="18" fill="url(#sg)" opacity=".45"/>
+    <circle cx="1310" cy="40" r="16" fill="url(#sg)" opacity=".4"/>
+    <circle cx="1008" cy="112" r="18" fill="url(#sg)" opacity=".3"/>
+    <circle cx="1352" cy="126" r="18" fill="url(#sg)" opacity=".35"/>
+    <circle cx="38" cy="328" r="16" fill="url(#sg)" opacity=".3"/>
+    <circle cx="1062" cy="276" r="15" fill="url(#sg)" opacity=".28"/>
+    <!-- Звёздочки -->
+    <use href="#st4" transform="translate(14 38) scale(.75)" class="tw"/>
+    <use href="#st4" transform="translate(70 132) scale(.55)" class="tw2"/>
+    <use href="#st4" transform="translate(76 138) scale(.42)" class="tw3"/>
+    <use href="#st4" transform="translate(205 158) scale(.62)" class="tw2"/>
+    <use href="#st6" transform="translate(38 328) scale(.85)" class="tw"/>
+    <use href="#st4" transform="translate(216 286) scale(.38)" class="tw3"/>
+    <use href="#st6" transform="translate(412 228) scale(.92)" class="tw2"/>
+    <use href="#st4" transform="translate(514 28) scale(.5)" class="tw3"/>
+    <use href="#st4" transform="translate(775 18) scale(.9)" class="tw"/>
+    <use href="#st6" transform="translate(794 52) scale(.95)" class="tw2"/>
+    <use href="#st4" transform="translate(1008 112) scale(.85)" class="tw3"/>
+    <use href="#st4" transform="translate(1068 98) scale(.45)" class="tw"/>
+    <use href="#st4" transform="translate(1310 38) scale(.8)" class="tw2"/>
+    <use href="#st4" transform="translate(1292 108) scale(.65)" class="tw3"/>
+    <use href="#st4" transform="translate(1352 126) scale(.85)" class="tw"/>
+    <use href="#st4" transform="translate(1396 142) scale(.42)" class="tw2"/>
+    <use href="#st6" transform="translate(1222 252) scale(.8)" class="tw"/>
+    <use href="#st4" transform="translate(1062 276) scale(.75)" class="tw2"/>
+    <use href="#st6" transform="translate(860 336) scale(.95)" class="tw3"/>
+    <use href="#st4" transform="translate(592 380) scale(.52)" class="tw"/>
+    <use href="#st4" transform="translate(1346 392) scale(.48)" class="tw2"/>
+    <use href="#st4" transform="translate(278 446) scale(.45)" class="tw3"/>
+  </svg>
+
+  <div class="hero-in">
+    <div class="hero-logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lgHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6daa0"/><stop offset="55%" stop-color="#d8a556"/><stop offset="100%" stop-color="#ad7632"/></linearGradient></defs>
+        <rect width="64" height="64" rx="15" fill="url(#lgHero)"/>
+        <rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="#5b3818" stroke-width="2.2"/>
+        <g fill="#311c0d" stroke="#311c0d" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 14v34M20.5 49h23" stroke-width="3.4"/>
+          <path d="M13.5 27.5l37-7.2" stroke-width="3.4"/>
+          <path d="M16 27l-5.5 13h11z" stroke-width="1.6"/>
+          <path d="M48 20.8l-5.5 13h11z" stroke-width="1.6"/>
+          <circle cx="32" cy="14" r="2.2"/>
+        </g>
+      </svg>
+      <div>
+        <div class="hero-logo-title">Претензиум</div>
+        <div class="hero-logo-sub">Конструктор претензий для возврата товаров с маркетплейсов</div>
+      </div>
+    </div>
+
+    <h1>Претензия за пять минут — без юристов и лишних нервов</h1>
+
+    <div class="hero-dots" role="tablist" aria-label="Преимущества сервиса">
+      <button type="button" role="tab" aria-selected="false" aria-label="Поправки 2026 года" data-slide="0"></button>
+      <button type="button" role="tab" aria-selected="true" aria-label="О конструкторе" data-slide="1" class="on"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Форматы выгрузки" data-slide="2"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Контроль сроков и неустойка" data-slide="3"></button>
+    </div>
+
+    <p class="hero-desc" id="heroDesc">
+      Заполните сведения о покупке — конструктор проверит сроки по Закону РФ «О защите прав потребителей» (ЗоЗПП) и подготовит готовую претензию с маршрутом действий. Данные обрабатываются только внутри этой страницы и никуда не отправляются.
+    </p>
+
+    <div class="hero-pills">
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f0c775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 8l16-2M6 8l-3 7h6zM18 6l-3 7h6z"/></svg>
+        Защита прав потребителей
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f0c775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Данные не покидают страницу
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f0c775" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h10M12 8v8" opacity="0"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+        Бесплатно, без регистрации
+      </span>
+    </div>
+
+    <div class="hero-cta-row">
+      <button type="button" class="cta-gold" id="btnStart">Заполнить форму ↓</button>
+      <p class="hero-sample" id="sampleRow">Хотите посмотреть, как это работает? <button type="button" id="btnSample">Заполнить примером</button></p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- МАСТЕР -->
+  <section id="v-wizard" class="anchor" aria-label="Мастер создания претензии">
+    <div class="pd-bar" id="pdBar">
+      <div class="pd-row">
+        <div class="pd-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d190b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="pd-body">
+          <label class="pd-check">
+            <input type="checkbox" id="pdConsent" aria-describedby="err_pd">
+            <span>Я даю согласие на обработку моих персональных данных для формирования досудебной претензии (в соответствии с 152-ФЗ)</span>
+          </label>
+          <div class="pd-meta">
+            <span>Все данные обрабатываются только локально в вашем браузере и никуда не отправляются.</span>
+            <button type="button" class="linkbtn" id="btnPdOpen">Какие именно данные передаются и условия →</button>
+          </div>
+          <div class="err" id="err_pd" role="alert"></div>
+        </div>
+      </div>
+    </div>
+    <div class="info" id="editNote" hidden></div>
+    <ol class="stepper" id="stepper" aria-label="Шаги"></ol>
+    <form id="wizForm" novalidate>
+      <div class="card" id="stepBox"></div>
+      <div class="navrow">
+        <button type="button" class="btn" id="back">← Назад</button>
+        <span class="saved" id="saved" aria-live="polite"></span>
+        <button type="submit" class="btn primary" id="next">Далее →</button>
+      </div>
+    </form>
+    <div class="tools"><button type="button" class="linkbtn" id="btnClear" style="font-size:13px;color:var(--m)">Очистить черновик</button></div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section id="v-result" hidden aria-label="Готовая претензия">
+    <div class="res-head no-print">
+      <h2>Готовая претензия</h2>
+    </div>
+    <div class="actions no-print">
+      <button type="button" class="btn primary" id="btnPdf">Сохранить в PDF / Печать</button>
+      <button type="button" class="btn" id="btnDoc">Скачать Word (.doc)</button>
+      <button type="button" class="btn" id="btnTxt">Скачать .txt</button>
+      <button type="button" class="btn" id="btnCopy">Копировать текст</button>
+      <button type="button" class="btn" id="btnChat">Сообщение для чата</button>
+      <button type="button" class="btn" id="btnEdit">Изменить ответы</button>
+      <button type="button" class="btn" id="btnNew">+ Новая претензия</button>
+    </div>
+    <div class="info no-print">Для PDF: в окне печати выберите «Сохранить как PDF» (на телефоне — «Поделиться → Печать»). Файл Word можно доработать вручную перед отправкой.</div>
+    <div class="sheet" id="doc"></div>
+    <div class="card no-print">
+      <h2 style="font-size:18px">Контроль срока ответа</h2>
+      <p class="lead" style="margin-bottom:12px">Срок по закону считается со дня, когда продавец получил претензию. Укажите эту дату — сервис посчитает крайний срок и неустойку за просрочку.</p>
+      <div class="track">
+        <label for="sentDate">Дата вручения / отправки в чат:</label>
+        <input type="date" id="sentDate">
+        <div class="res" id="trackRes" style="flex:1 1 100%"></div>
+      </div>
+    </div>
+    <div class="card no-print">
+      <h2 style="font-size:18px">Маршрут действий: что делать дальше</h2>
+      <ol class="steps" id="nextSteps"></ol>
+    </div>
+  </section>
+
+  <!-- ИСТОРИЯ И МЕТРИКИ -->
+  <section id="v-history" hidden aria-label="Мои претензии">
+    <div class="stats" id="stats"></div>
+    <div id="histList"></div>
+    <div class="tools">
+      <button type="button" class="btn sm" id="btnExport">Сохранить резервную копию</button>
+      <button type="button" class="btn sm" id="btnImport">Загрузить из копии</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <p class="disc no-print">Претензиум формирует шаблон на основе ваших ответов и не заменяет индивидуальную юридическую консультацию.
+    Нормы приведены по состоянию на декабрь 2026 г. (Закон РФ «О защите прав потребителей» с изменениями, внесёнными законами № 290-ФЗ от 31.07.2025 и № 500-ФЗ от 28.12.2025). Перед отправкой проверьте актуальность.
+    · <button type="button" class="linkbtn" id="btnPdFooter" style="font-size:12px">Согласие на обработку персональных данных</button></p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgMsg">
+  <p id="dlgMsg"></p>
+  <div class="navrow">
+    <button type="button" class="btn" id="dlgNo">Отмена</button>
+    <button type="button" class="btn primary" id="dlgYes">Да</button>
+  </div>
+</dialog>
+
+<dialog id="pdModal" class="pd-modal" aria-labelledby="pdModalTitle">
+  <div class="pd-m-head">
+    <h3 id="pdModalTitle">Согласие на обработку персональных данных</h3>
+    <button type="button" class="pd-close" id="pdCloseX" aria-label="Закрыть">×</button>
+  </div>
+  <div class="pd-m-body">
+    <p>Настоящим, действуя свободно, своей волей и в своём интересе, в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», вы подтверждаете согласие на обработку вводимых на этой странице сведений для составления досудебной претензии в конструкторе <b>«Претензиум»</b>.</p>
+    <h4>1. Какие именно персональные данные вы указываете в анкете</h4>
+    <ul>
+      <li><b>Фамилия, имя, отчество (ФИО)</b> — для указания заявителя и оформления подписи в претензии;</li>
+      <li><b>Паспортные данные</b> (серия, номер, кем и когда выдан, код подразделения) — для точной идентификации заявителя;</li>
+      <li><b>ИНН физического лица</b> — как дополнительный идентификатор заявителя (в том числе при последующем обращении в суд по ст. 131 ГПК РФ);</li>
+      <li><b>Почтовый адрес (адрес места жительства)</b> — для направления вам письменного ответа от продавца;</li>
+      <li><b>Номер телефона и адрес электронной почты (e-mail)</b> — для оперативной связи и получения ответа;</li>
+      <li><b>Платёжные реквизиты или телефон СБП</b> — только если вы выбрали возврат денежных средств на иные реквизиты;</li>
+      <li><b>Сведения о покупке и споре</b> (наименование товара, номер заказа, дата получения, цена, продавец/маркетплейс, описание недостатка и убытков).</li>
+    </ul>
+    <h4>2. Цель обработки данных</h4>
+    <p>Данные используются исключительно для автоматического формирования текста досудебной претензии о защите прав потребителя, расчёта законных сроков ответа продавца и неустойки, а также для сохранения черновика и вашей личной истории претензий.</p>
+    <h4>3. Где обрабатываются данные и передаются ли они третьим лицам</h4>
+    <p><b>Данные не покидают ваше устройство.</b> Вся обработка происходит локально внутри браузера (с сохранением черновика и истории в <code>localStorage</code>). Конструктор не имеет серверной базы и не передаёт ваши персональные данные владельцам сайта, рекламным сетям или третьим лицам. Готовый документ продавцу, маркетплейсу, в Роспотребнадзор или суд вы направляете самостоятельно.</p>
+    <h4>4. Срок хранения и отзыв согласия</h4>
+    <p>Введённые данные хранятся в памяти вашего браузера до момента, пока вы сами не удалите их: с помощью кнопки «Очистить черновик», удаления записей во вкладке «Мои претензии» или очистки данных сайта в настройках браузера. Вы вправе отозвать согласие и полностью удалить данные в любой момент.</p>
+  </div>
+  <div class="pd-m-foot">
+    <button type="button" class="btn" id="pdCloseBtn">Закрыть</button>
+    <button type="button" class="btn primary" id="pdAcceptBtn">Принимаю и даю согласие</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+/* ============ ХРАНИЛИЩЕ ============ */
+const LS='pretenzia_v1_';
+const mem={};
+const store={
+  get(k,def){try{const raw=localStorage.getItem(LS+k);const v=raw===null?mem[k]:JSON.parse(raw);return v??def}catch{return mem[k]??def}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(LS+k,JSON.stringify(v));return true}catch{return false}}
+};
+
+/* ============ ХЕЛПЕРЫ ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pad=n=>String(n).padStart(2,'0');
+/* Даты: только локальное время, без UTC-сдвига */
+const iso=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
+const pd=s=>{const[y,m,dd]=String(s).split('-').map(Number);return new Date(y,m-1,dd)};
+const todayISO=()=>iso(new Date());
+const fmt=s=>{if(!s)return'';const[y,m,dd]=s.split('-');return`${dd}.${m}.${y}`};
+const daysBetween=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const yearsAgo=n=>{const x=new Date();x.setFullYear(x.getFullYear()-n);return iso(x)};
+/* Числа и деньги */
+const num=v=>{const n=parseFloat(String(v??'').replace(/[\s\u00a0]/g,'').replace(',','.'));return Number.isFinite(n)?Math.round(n*100)/100:NaN};
+const nf=v=>Number(v||0).toLocaleString('ru-RU',{minimumFractionDigits:Number.isInteger(Number(v))?0:2,maximumFractionDigits:2});
+const money=v=>nf(v)+' руб.';
+const plural=(n,f)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?f[2]:k===1?f[0]:k>=2&&k<=4?f[1]:f[2]};
+function numWords(n){
+  n=Math.floor(Math.abs(n)); if(n===0) return 'ноль';
+  const o=['','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
+  const t=['','','двадцать','тридцать','сорок','пятьдесят','шестьдесят','семьдесят','восемьдесят','девяносто'];
+  const h=['','сто','двести','триста','четыреста','пятьсот','шестьсот','семьсот','восемьсот','девятьсот'];
+  const u=[null,['тысяча','тысячи','тысяч'],['миллион','миллиона','миллионов'],['миллиард','миллиарда','миллиардов']];
+  const out=[];
+  for(let g=0;n>0&&g<4;g++,n=Math.floor(n/1000)){
+    const x=n%1000; if(!x) continue;
+    const w=[h[Math.floor(x/100)]]; const r=x%100;
+    if(r<20) w.push(g===1&&r===1?'одна':g===1&&r===2?'две':o[r]);
+    else w.push(t[Math.floor(r/10)], g===1&&r%10===1?'одна':g===1&&r%10===2?'две':o[r%10]);
+    if(g) w.push(plural(x,u[g]));
+    out.unshift(w.filter(Boolean).join(' '));
+  }
+  return out.join(' ');
+}
+/* «12 990 руб. 00 коп. (двенадцать тысяч девятьсот девяносто рублей 00 копеек)» */
+function moneyW(v){
+  const c=Math.round(Number(v||0)*100), rub=Math.floor(c/100), kop=c%100;
+  return `${rub.toLocaleString('ru-RU')} руб. ${pad(kop)} коп. (${numWords(rub)} ${plural(rub,['рубль','рубля','рублей'])} ${pad(kop)} ${plural(kop,['копейка','копейки','копеек'])})`;
+}
+const initials=fio=>{const p=String(fio||'').trim().split(/\s+/);return p.length<2?p.join(' '):p[0][0].toUpperCase()+p[0].slice(1)+' '+p.slice(1).map(x=>x[0].toUpperCase()+'.').join(' ')};
+const unquote=s=>String(s||'').trim().replace(/^[«"„“']+|[»"”“']+$/g,'').trim();
+const sentence=s=>String(s||'').trim().replace(/[.;,\s]+$/,'');
+const lowerFirst=s=>{
+  const t=String(s||'').trim();
+  if(!t) return '';
+  if(/^[A-ZА-ЯЁ]{2,}/.test(t)||/^(Wi-Fi|iOS|iPhone|iPad|MacBook|USB|HDMI|Bluetooth)/i.test(t)) return t;
+  return t[0].toLowerCase()+t.slice(1);
+};
+/* Перевод бытового описания недостатка в грамотную юридическую формулировку (преамбула, ст. 4, ст. 10 ЗоЗПП) */
+function legalizeDefect(raw){
+  let s=String(raw||'').replace(/\s+/g,' ').trim();
+  if(!s) return {text:'',clause:'',full:''};
+  const W=(pat,rep)=>{s=s.replace(new RegExp(`(^|[^А-Яа-яЁёA-Za-z0-9])(${pat})(?=$|[^А-Яа-яЁёA-Za-z0-9])`,'gi'),(_,p)=>p+rep)};
+  // Смягчаем экспрессивную пунктуацию и убираем слова-паразиты
+  s=s.replace(/!+/g,'.').replace(/\.{2,}/g,',');
+  s=s.replace(/(^|[^А-Яа-яЁё])(короче|в\s+общем|ну|прям|прямо|вообще|просто|ужасно|жутко|дико|страшно|капец|блин|реально|типа)(?=$|[^А-Яа-яЁё])/gi,'$1');
+  // Перевод бытовых выражений с сохранением падежа и рода
+  const rules=[
+    ['прислали\\s+не\\s+тот\\s+цвет','передан товар несоответствующего заказу цвета'],
+    ['прислали\\s+не\\s+тот\\s+размер','передан товар несоответствующего заказу размера'],
+    ['прислали\\s+не\\s+ту\\s+модель','передан товар иной модели, не соответствующей заказу'],
+    ['прислали\\s+не\\s+то(?:т|го)?','передан товар, не соответствующий условиям заказа'],
+    ['не\\s+тот\\s+цвет','несоответствие цвета условиям заказа'],
+    ['не\\s+тот\\s+размер','несоответствие размера условиям заказа'],
+    ['не\\s+включается','не приводится в рабочее состояние (не включается)'],
+    ['не\\s+запускается','не запускается (отсутствует штатный запуск)'],
+    ['сам(?:а|о|и)?\\s+(?:вырубается|отрубается|выключается|гаснет|тухнет)','самопроизвольно отключается'],
+    ['самопроизвольно\\s+(?:вырубается|отрубается|выключается|гаснет|тухнет)','самопроизвольно отключается'],
+    ['(?:вырубается|отрубается|тухнет)','самопроизвольно отключается'],
+    ['(?:глючит|лагает|барахлит)','функционирует со сбоями'],
+    ['(?:тормозит|виснет|зависает)','подвергается зависаниям и некорректному функционированию'],
+    ['(?:сильно|очень)?\\s*(?:греется|нагревается)','подвергается чрезмерному нагреву в процессе эксплуатации'],
+    ['перегревается','подвергается перегреву в процессе эксплуатации'],
+    ['не\\s+держит\\s+заряд(?:ку)?','не удерживает заряд аккумуляторной батареи в пределах заявленных характеристик'],
+    ['быстро\\s+(?:садится|разряжается)','подвержен ускоренному разряду аккумуляторной батареи'],
+    ['не\\s+заряжается','не принимает заряд (отсутствует процесс зарядки)'],
+    ['не\\s+работает','не функционирует надлежащим образом'],
+    ['не\\s+работают','не функционируют надлежащим образом'],
+    ['сломался','вышел из строя (неисправен)'],
+    ['сломалась','вышла из строя (неисправна)'],
+    ['сломалось','вышло из строя (неисправно)'],
+    ['сломались','вышли из строя (неисправны)'],
+    ['сломан','находится в неисправном состоянии'],
+    ['сломана','находится в неисправном состоянии'],
+    ['сломано','находится в неисправном состоянии'],
+    ['сломаны','находятся в неисправном состоянии'],
+    ['(?:течёт|течет|протекает|подтекает)','допускает протечку (нарушена герметичность)'],
+    ['(?:шумит|гудит|трещит|стучит|скрипит)','издаёт посторонний шум при работе'],
+    ['воняет(?=[\\s]+[а-яё])','источает резкий посторонний запах, пахнет'],
+    ['воняет','источает резкий посторонний запах'],
+    ['да\\s+ещ[её]\\s+и','а также'],
+    ['(?:болтается|люфтит|шатается)','имеет недопустимый люфт крепления'],
+    ['(?:отвалился|отпал)','отделился от конструкции'],
+    ['(?:отвалилась|отпала)','отделилась от конструкции'],
+    ['(?:отвалилось|отпало)','отделилось от конструкции'],
+    ['(?:отвалились|отпали)','отделились от конструкции'],
+    ['отклеился','отслоился'],
+    ['отклеилась','отслоилась'],
+    ['отклеилось','отслоилось'],
+    ['отклеились','отслоились'],
+    ['дырка','механическое повреждение (разрыв материала)'],
+    ['дырку','механическое повреждение (разрыв материала)'],
+    ['дыркой','механическим повреждением (разрывом материала)'],
+    ['дырки','механические повреждения (разрывы материала)'],
+    ['царапина','поверхностное механическое повреждение (царапина)'],
+    ['царапины','поверхностные механические повреждения (царапины)'],
+    ['вмятина','деформация поверхности (вмятина)'],
+    ['вмятины','деформации поверхности (вмятины)'],
+    ['трещина','нарушение целостности (трещина)'],
+    ['трещины','нарушения целостности (трещины)'],
+    ['скол','механическое повреждение целостности (скол)'],
+    ['сколы','механические повреждения целостности (сколы)'],
+    ['пятно','стойкое загрязнение (пятно)'],
+    ['пятна','стойкие загрязнения (пятна)'],
+    ['порванный|порван','имеет разрыв материала'],
+    ['порванная|порвана','имеет разрыв материала'],
+    ['порванное|порвано','имеет разрыв материала'],
+    ['порванные|порваны','имеют разрыв материала'],
+    ['поцарапанный|поцарапан|поцарапана','имеет поверхностные повреждения (царапины)'],
+    ['поцарапанные|поцарапаны','имеют поверхностные повреждения (царапины)'],
+    ['помятый|помят','имеет деформацию (вмятины)'],
+    ['помятая|помята','имеет деформацию (вмятины)'],
+    ['помятые|помяты','имеют деформацию (вмятины)'],
+    ['кривой|кривая|кривое','имеет нарушение геометрии'],
+    ['кривые','имеют нарушение геометрии'],
+    ['недокомплект','неполная комплектность товара'],
+    ['не\\s+хватает','в комплектации недостаёт'],
+    ['пришёл|пришел','передан'],
+    ['пришла','передана'],
+    ['пришло','передано'],
+    ['пришли','переданы'],
+    ['молния\\s+расходится','застёжка-молния не обеспечивает надлежащей фиксации (расходится)'],
+    ['бракованный|бракованная|бракованное','имеет производственный дефект'],
+    ['брак','производственный дефект']
+  ];
+  rules.forEach(([p,r])=>W(p,r));
+  // Чистим пунктуацию и пробелы после замен
+  s=s.replace(/\s+([,.;:])/g,'$1').replace(/([,;:])(?=\S)/g,'$1 ').replace(/,\s*,+/g,',').replace(/^[\s,.;:-]+/,'').replace(/[.;,\s]+$/,'').replace(/\s+/g,' ');
+  s=lowerFirst(s);
+  const low=s.toLowerCase();
+  const isMismatch=/(^|[^а-яё])(не соответств|комплектац|комплектн|условиям заказа|несоответств|цвет|размер|описани|другая модель|иной модели)/.test(low);
+  const isVisual=/(^|[^а-яё])(трещин|скол|царапин|вмятин|деформац|разрыв|повреждени|загрязнени|пятн|отслои|нарушение геометрии|отделил)/.test(low);
+  const isFunc=/(^|[^а-яё])(не включа|не запуска|отключа|прекращает работу|сбо|зависан|перезагруж|нагрев|перегрев|заряд|не функционир|вышел из строя|вышла из строя|вышло из строя|неисправн|протечк|герметичн|шум|запах|пахнет|люфт|фиксац)/.test(low);
+  let clause;
+  if(isMismatch)
+    clause='свидетельствует о несоответствии переданного товара условиям договора купли-продажи, комплектности и описанию, предоставленному при его приобретении (ст. 4, ст. 10 Закона)';
+  else if(isVisual&&isFunc)
+    clause='свидетельствует о наличии дефектов, вследствие которых товар не соответствует обязательным требованиям и целям, для которых товар такого рода обычно используется (ст. 4 Закона)';
+  else if(isVisual)
+    clause='свидетельствует о передаче товара ненадлежащего качества, имеющего дефекты внешнего вида и целостности, не соответствующие обычно предъявляемым требованиям к новому товару (ст. 4 Закона)';
+  else
+    clause='препятствует нормальной эксплуатации товара и свидетельствует о его несоответствии целям, для которых товар такого рода обычно используется (ст. 4 Закона)';
+  return {text:s,clause,full:`выявлен недостаток, выражающийся в следующем: ${s}. Указанный недостаток ${clause}.`};
+}
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(x=>x.remove());
+  const el=document.createElement('div'); el.className='toast no-print'; el.setAttribute('role','status'); el.textContent=msg;
+  document.body.appendChild(el); setTimeout(()=>el.remove(),2600);
+}
+function ask(msg,yes='Да'){
+  const dlg=$('#dlg');
+  if(!dlg.showModal) return Promise.resolve(window.confirm(msg));
+  $('#dlgMsg').textContent=msg; $('#dlgYes').textContent=yes;
+  return new Promise(res=>{
+    const done=v=>{dlg.close();$('#dlgYes').onclick=$('#dlgNo').onclick=dlg.oncancel=null;res(v)};
+    $('#dlgYes').onclick=()=>done(true); $('#dlgNo').onclick=()=>done(false);
+    dlg.oncancel=e=>{e.preventDefault();done(false)};
+    dlg.showModal();
+  });
+}
+function download(name,content,type){
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch{}
+  try{
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch{return false}
+}
+const fileName=rec=>'Претензия — '+String(rec.product||'товар').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,60);
+
+/* ============ СЛАЙДЕР В HERO ============ */
+const HERO_SLIDES=[
+  'Учтены актуальные поправки 2026 года: предъявление требований через маркетплейс по п. 3.1 ст. 18 ЗоЗПП, новый предел неустойки (500-ФЗ) и расчёт разницы в цене.',
+  'Заполните сведения о покупке — конструктор проверит сроки по Закону РФ «О защите прав потребителей» (ЗоЗПП) и подготовит готовую претензию с маршрутом действий. Данные обрабатываются только внутри этой страницы и никуда не отправляются.',
+  'Готовый документ доступен сразу в четырёх форматах: печать в PDF, редактируемый файл Word (.doc), текст (.txt) и короткое сообщение для чата продавца или площадки.',
+  'Во вкладке «Мои претензии» можно отмечать дату вручения: сервис сам рассчитает крайний срок ответа продавца и начислит неустойку 1 % в день при просрочке.'
+];
+document.querySelectorAll('.hero-dots button').forEach(btn=>{
+  btn.onclick=()=>{
+    const idx=Number(btn.dataset.slide);
+    $('#heroDesc').textContent=HERO_SLIDES[idx];
+    document.querySelectorAll('.hero-dots button').forEach((b,i)=>{
+      b.classList.toggle('on',i===idx);
+      b.setAttribute('aria-selected',i===idx?'true':'false');
+    });
+  };
+});
+
+/* ============ СПРАВОЧНИКИ ============ */
+const LAW='Закон РФ от 07.02.1992 № 2300-1 «О защите прав потребителей» (далее — Закон)';
+const DEM={
+  refund:{title:'об отказе от договора купли-продажи и возврате уплаченной суммы',days:10,short:'10 дней',
+    term:'в течение 10 дней со дня предъявления настоящего требования (ст. 22 Закона)',
+    law:'п. 1 ст. 18, ст. 22 Закона, ст. 475, 503 ГК РФ',
+    text:d=>`принять отказ от исполнения договора купли-продажи и вернуть уплаченную за товар денежную сумму в размере ${moneyW(num(d.price))}`},
+  replace:{title:'о замене товара ненадлежащего качества',days:7,short:'7 дней (20 дней при дополнительной проверке качества)',
+    term:'в течение 7 дней со дня предъявления настоящего требования, а при необходимости дополнительной проверки качества — в течение 20 дней (п. 1 ст. 21 Закона)',
+    law:'п. 1 ст. 18, ст. 21 Закона, ст. 475, 503 ГК РФ',
+    text:()=>'заменить товар на товар этой же марки (этих же модели и (или) артикула) надлежащего качества'},
+  repair:{title:'о безвозмездном устранении недостатка товара',days:45,short:'не более 45 дней',
+    term:'незамедлительно, в минимальный срок, объективно необходимый для устранения недостатка, но не позднее 45 дней со дня предъявления настоящего требования (п. 1 ст. 20 Закона)',
+    law:'п. 1 ст. 18, ст. 20 Закона, ст. 475, 503 ГК РФ',
+    text:()=>'безвозмездно устранить недостаток товара'},
+  discount:{title:'о соразмерном уменьшении покупной цены',days:10,short:'10 дней',
+    term:'в течение 10 дней со дня предъявления настоящего требования (ст. 22 Закона)',
+    law:'п. 1 ст. 18, ст. 22 Закона, ст. 475, 503 ГК РФ',
+    text:d=>`соразмерно уменьшить покупную цену товара на ${moneyW(num(d.discountAmount))} и выплатить мне эту сумму`}
+};
+const DEM_LABEL={refund:'возврат денег',replace:'замена',repair:'ремонт',discount:'уменьшение цены'};
+/* Основания для возврата / замены технически сложного товара после 15 дней (п. 1 ст. 18 Закона) */
+const GROUND={
+  unfixable:'Основанием требования является существенный недостаток товара (п. 1 ст. 18 Закона): недостаток неустраним либо не может быть устранён без несоразмерных расходов или затрат времени.',
+  repeat:'Основанием требования является существенный недостаток товара (п. 1 ст. 18 Закона): недостаток проявляется вновь после его устранения.',
+  many:'Основанием требования является существенный недостаток товара (п. 1 ст. 18 Закона): недостаток выявляется неоднократно.',
+  late:'Основанием требования является нарушение установленного Законом срока устранения недостатков товара (п. 1 ст. 18, п. 1 ст. 20 Закона): недостаток не был устранён в течение 45 дней.',
+  days30:'Основанием требования является невозможность использования товара в течение года гарантийного срока в совокупности более чем тридцать дней вследствие неоднократного устранения его различных недостатков (п. 1 ст. 18 Закона).',
+  unknown:'Полагаю, что недостаток товара является существенным (п. 1 ст. 18 Закона). Прошу подтвердить характер недостатка в ходе проверки качества, а при возникновении спора о причинах его появления — экспертизы товара.'
+};
+const LOSS_CHIPS=[
+  ['Доставка / пересылка','расходы на платную доставку и пересылку товара ненадлежащего качества'],
+  ['Диагностика / экспертиза','расходы на проведение диагностики (независимой экспертизы) товара'],
+  ['Установка / сборка / демонтаж','расходы на установку (сборку) и демонтаж товара ненадлежащего качества'],
+  ['Отправка претензии почтой','почтовые расходы на направление досудебной претензии'],
+  ['Проценты по кредиту / рассрочке','уплаченные проценты и платежи по кредиту (рассрочке) на покупку товара'],
+  ['Ущерб другому имуществу','расходы на устранение ущерба, причинённого имуществу вследствие недостатка товара'],
+  ['Расходники для товара','расходы на комплектующие (расходные материалы), приобретённые специально для этого товара']
+];
+const EVID={order:'Копия чека / скриншот заказа и оплаты',photo:'Фотографии недостатка',video:'Видеозапись недостатка',
+  card:'Копия гарантийного талона',act:'Акт (заключение) сервисного центра или эксперта',chat:'Переписка с продавцом / службой поддержки'};
+const EXTRA_OK={
+  priceDiff:d=>d.demand==='refund',
+  loaner:d=>['repair','replace'].includes(d.demand),
+  losses:()=>true, moral:()=>true, expertise:()=>true
+};
+const activeExtras=d=>(d.extras||[]).filter(k=>EXTRA_OK[k]&&EXTRA_OK[k](d));
+const needsMoney=d=>['refund','discount'].includes(d.demand)||activeExtras(d).some(k=>['losses','moral','priceDiff'].includes(k));
+const isLate15=d=>d.complex==='yes'&&['refund','replace'].includes(d.demand)&&d.receivedDate&&daysBetween(d.receivedDate,todayISO())>15;
+
+/* ============ ШАГИ ============ */
+const STEPS=[
+ {short:'Товар',title:'1. Что и у кого вы купили?',lead:'Данные о товаре и продавце есть в карточке заказа или в электронном чеке.',fields:[
+  {k:'product',t:'text',l:'Название товара',req:1,ph:'Например: смартфон Xiaomi Redmi Note 12, 128 ГБ'},
+  {k:'orderNo',t:'text',l:'Номер заказа',ph:'Желательно — так продавцу проще найти покупку'},
+  {k:'receivedDate',t:'date',l:'Дата получения товара',req:1,hint:'От неё считаются сроки: 15 дней для технически сложных товаров, гарантийный срок, 2 года.'},
+  {k:'price',t:'money',l:'Сколько заплатили за товар, ₽',req:1,ph:'Например: 12990'},
+  {k:'marketplace',t:'text',l:'Маркетплейс',ph:'Оставьте пустым, если покупали на сайте самого магазина',
+    list:['Ozon','Wildberries','Яндекс Маркет','Мегамаркет','AliExpress','Lamoda','Авито']},
+  {k:'seller',t:'text',l:'Продавец (ООО / ИП)',req:1,ph:'Например: ООО «Ромашка» или ИП Петров Пётр Петрович',
+    hint:'На маркетплейсе — в карточке товара или заказа, раздел «О продавце». Претензия адресуется продавцу, а не площадке.'},
+  {k:'sellerInn',t:'text',l:'ИНН или ОГРН продавца',ph:'Необязательно; только цифры',mode:'numeric',hint:'Помогает однозначно определить продавца. По ИНН на сайте ФНС можно узнать его юридический адрес.'},
+  {k:'sellerAddr',t:'text',l:'Адрес и (или) e-mail продавца',ph:'Юридический адрес, электронная почта'}
+ ]},
+ {short:'Недостаток',title:'2. Что не так с товаром?',lead:'Опишите простыми словами — юридические формулировки подставятся сами.',fields:[
+  {k:'defect',t:'textarea',l:'В чём проявляется недостаток',req:1,ph:'Например: не включается экран, на корпусе трещина, не работает кнопка питания',
+    hint:'Пишите только факты: что именно не работает или повреждено. Причину поломки указывать не нужно.'},
+  {k:'defectDate',t:'date',l:'Когда обнаружили недостаток',req:1},
+  {k:'warranty',t:'select',l:'Гарантийный срок',req:1,opts:[
+    ['warranty','Гарантия установлена и ещё действует'],
+    ['nowarranty','Гарантия не установлена'],
+    ['expired','Гарантия уже истекла']]},
+  {k:'complex',t:'select',l:'Это технически сложный товар?',req:1,opts:[
+    ['no','Нет — одежда, обувь, мебель, посуда, аксессуары и т. п.'],
+    ['yes','Да — смартфон, ноутбук, планшет, телевизор, смарт-часы, холодильник, стиральная машина и т. п.']],
+    hint:'Перечень утверждён Постановлением Правительства РФ № 924: смартфоны и компьютеры, телевизоры, фото- и видеотехника, игровые приставки, холодильники, стиральные и посудомоечные машины, кофемашины, роботы-пылесосы, кондиционеры, часы с двумя и более функциями, электроинструмент, авто- и мототехника.'},
+  {k:'evidence',t:'checks',l:'Что вы приложите к претензии',opts:Object.entries(EVID)}
+ ]},
+ {short:'Требование',title:'3. Чего вы требуете?',lead:'Закон даёт покупателю выбор (п. 1 ст. 18 Закона) — продавец не вправе навязать ремонт вместо возврата.',fields:[
+  {k:'demand',t:'radio',l:'Основное требование',req:1,opts:[
+    ['refund','Вернуть деньги','Отказ от договора. Срок — 10 дней'],
+    ['replace','Заменить на такой же товар','Срок — 7 дней, с проверкой качества — до 20'],
+    ['repair','Бесплатно отремонтировать','Срок — не более 45 дней'],
+    ['discount','Уменьшить цену','Товар остаётся у вас, часть денег возвращают. Срок — 10 дней']]},
+  {k:'discountAmount',t:'money',l:'На сколько ₽ уменьшить цену',req:1,show:d=>d.demand==='discount',ph:'Сумма, которую должны вернуть'},
+  {k:'significant',t:'select',l:'Основание для возврата или замены после 15 дней',req:1,show:isLate15,
+    opts:[['unfixable','Недостаток неустраним или ремонт слишком дорог / долог'],['repeat','Недостаток появился снова после ремонта'],
+      ['many','Недостаток выявляется неоднократно'],['late','Ремонт длился дольше 45 дней'],
+      ['days30','Из-за ремонтов товар был недоступен более 30 дней за год гарантии'],['unknown','Не знаю — пусть установит проверка качества']]},
+  {k:'extras',t:'checks',l:'Дополнительные требования',opts:d=>[
+    ...(d.demand==='refund'?[['priceDiff','Возместить разницу в цене','Если такой же товар с момента покупки подорожал (п. 4 ст. 24 Закона)']]:[]),
+    ...(['repair','replace'].includes(d.demand)?[['loaner','Предоставить подменный товар на время '+(d.demand==='repair'?'ремонта':'замены'),'Не действует для авто, мебели, электробритв, фенов, плит, СВЧ-печей и других товаров из перечня Постановления № 2463']]:[]),
+    ['losses','Возместить убытки','Реальные расходы из-за брака, подтверждённые чеками (ст. 15 ГК РФ, п. 1 ст. 18 Закона)'],
+    ['moral','Компенсировать моральный вред','За переживания и неудобства; размер определяете сами (ст. 15 Закона)'],
+    ['expertise','Провести проверку качества в моём присутствии','п. 5 ст. 18 Закона']]},
+  {k:'_lossesGuide',t:'lossesGuide',show:d=>activeExtras(d).includes('losses')},
+  {k:'losses',t:'text',l:'Какие именно убытки вы понесли',req:1,ph:'Нажмите на подходящие примеры выше или опишите своими словами',show:d=>activeExtras(d).includes('losses')},
+  {k:'lossesSum',t:'money',l:'Общая сумма убытков, ₽',req:1,ph:'Например: 1500',show:d=>activeExtras(d).includes('losses'),hint:'Сложите суммы по всем подтверждающим документам (чеки, квитанции, договоры, выписка из банка) — их копии нужно приложить к претензии.'},
+  {k:'moralSum',t:'money',l:'Компенсация морального вреда, ₽',req:1,ph:'Например: 3000',show:d=>activeExtras(d).includes('moral')}
+ ]},
+ {short:'Возврат',title:'4. Сроки, возврат товара и денег',lead:'Сроки установлены законом — они подставятся в претензию автоматически.',fields:[
+  {k:'_deadline',t:'note'},
+  {k:'ret',t:'radio',l:'Как передать товар продавцу',req:1,show:d=>d.demand&&d.demand!=='discount',opts:[
+    ['seller','Пусть продавец организует приём товара за свой счёт','Курьер, пункт выдачи заказов или сервисный центр'],
+    ['self','Отправлю самостоятельно, а расходы на пересылку пусть возместят','Сохраните квитанцию об отправке']],
+    hint:'Товар с недостатком возвращается по требованию и за счёт продавца (п. 1 ст. 18 Закона). Крупногабаритный товар и товар тяжелее 5 кг продавец обязан забрать сам (п. 7 ст. 18).'},
+  {k:'payout',t:'radio',l:'Куда вернуть деньги',req:1,show:needsMoney,opts:[
+    ['card','Тем же способом, которым была оплата'],
+    ['details','На другие реквизиты']]},
+  {k:'requisites',t:'textarea',l:'Реквизиты для перечисления',req:1,show:d=>needsMoney(d)&&d.payout==='details',ph:'Получатель, банк, БИК, номер счёта — либо телефон и банк для перевода по СБП'}
+ ]},
+ {short:'О вас',title:'5. Ваши данные',lead:'Они попадут только в текст претензии и останутся в вашем браузере — на сервер ничего не отправляется.',fields:[
+  {k:'fullName',t:'text',l:'Фамилия, имя, отчество',req:1,ac:'name',ph:'Иванова Мария Сергеевна'},
+  {k:'address',t:'text',l:'Адрес для ответа',req:1,ac:'street-address',ph:'Индекс, город, улица, дом, квартира'},
+  {k:'phone',t:'tel',l:'Телефон',req:1,ac:'tel',ph:'+7 900 000-00-00'},
+  {k:'email',t:'email',l:'E-mail',ac:'email',ph:'Необязательно; удобно для получения ответа'},
+  {k:'_idHead',t:'subhead',l:'Идентификация заявителя (паспорт и ИНН)',hint:'Позволяют однозначно идентифицировать лицо, подающее претензию, и пригодятся при обращении в суд (ст. 131 ГПК РФ).'},
+  {k:'passportSeriesNum',t:'text',l:'Паспорт: серия и номер',mode:'numeric',ph:'Например: 4510 123456',hint:'10 цифр: 4 цифры серии и 6 цифр номера.'},
+  {k:'passportIssuedBy',t:'text',l:'Кем и когда выдан паспорт',ph:'Например: ГУ МВД России по г. Москве, 15.05.2020, код подразделения 770-001',hint:'Орган выдачи, дата и код подразделения — как указано на развороте паспорта.'},
+  {k:'buyerInn',t:'text',l:'ИНН заявителя',mode:'numeric',ph:'12 цифр, например: 770123456789',hint:'ИНН физического лица состоит из 12 цифр — его можно посмотреть в Госуслугах или на сайте ФНС.'}
+ ]}
+];
+const ALL_FIELDS=STEPS.flatMap(s=>s.fields);
+
+/* ============ СОСТОЯНИЕ ============ */
+const blank=keep=>({extras:[],evidence:['order'],...(keep||{})});
+let d=blank(store.get('draft',{}));
+if(d.significant==='long') d.significant='late';
+let editingId=store.get('editing',null);
+let step=0, maxStep=0, cur=null;
+const DEPS=['demand','payout','extras','warranty'];
+const vis=f=>!f.show||!!f.show(d);
+const optsOf=f=>typeof f.opts==='function'?f.opts(d):f.opts;
+const getHistory=()=>store.get('history',[]);
+
+/* ============ РЕНДЕР МАСТЕРА ============ */
+function fieldHTML(f){
+  if(f.t==='subhead')
+    return `<div class="subhead">${esc(f.l)}${f.hint?`<small>${esc(f.hint)}</small>`:''}</div>`;
+  if(f.t==='note'){
+    const dm=DEM[d.demand]; if(!dm) return '';
+    return `<div class="info">Продавец обязан выполнить ваше требование <b>${esc(dm.term)}</b>. За каждый день просрочки — неустойка 1 % цены товара, но в сумме не больше уплаченного за товар (п. 1 ст. 23 Закона).</div>`;
+  }
+  if(f.t==='lossesGuide'){
+    return `<div class="info">
+      <b>Какие убытки реально взыскать по закону (п. 1 ст. 18, п. 5–6 ст. 24 ЗоЗПП, ст. 15 ГК РФ):</b>
+      <ul class="guide-list">
+        <li><b>Доставка и пересылка</b> — платная доставка товара вам, курьер или пересылка брака обратно продавцу;</li>
+        <li><b>Диагностика и независимая экспертиза</b> — если оплачивали проверку товара за свой счёт;</li>
+        <li><b>Установка, сборка, подключение и демонтаж</b> — монтаж техники или сборка мебели, ставшие напрасными из-за брака;</li>
+        <li><b>Почтовые расходы на претензию</b> — отправка заказного письма с описью вложения и уведомлением;</li>
+        <li><b>Проценты по кредиту / рассрочке</b> — при возврате бракованного товара, купленного в кредит (п. 5–6 ст. 24 Закона);</li>
+        <li><b>Ущерб другому имуществу</b> — например, ремонт после протечки техники или испорченные вещи (ст. 14 Закона);</li>
+        <li><b>Расходники под конкретный товар</b> — защитное стекло, фильтры, картриджи, если отдельно ими пользоваться нельзя.</li>
+      </ul>
+      <div class="guide-no"><b>Нельзя вписать в убытки:</b> «потраченные нервы и время» (для этого ниже есть моральный вред) и расходы без документов — по всем убыткам нужны чеки, квитанции, договоры или банковская выписка.</div>
+    </div>
+    <p class="chips-lbl">Нажмите на подходящие пункты, чтобы добавить формулировку в поле ниже:</p>
+    <div class="chips">${LOSS_CHIPS.map((c,i)=>`<button type="button" class="chip" data-loss="${i}">+ ${esc(c[0])}</button>`).join('')}</div>`;
+  }
+  const v=d[f.k], id='f_'+f.k, A=`data-k="${f.k}"`, D=`aria-describedby="err_${f.k}${f.hint?' hint_'+f.k:''}"`;
+  let inp='', group=false;
+  if(f.t==='textarea') inp=`<textarea id="${id}" ${A} ${D} rows="4" placeholder="${esc(f.ph||'')}">${esc(v)}</textarea>`;
+  else if(f.t==='select') inp=`<select id="${id}" ${A} ${D}><option value="">— выберите —</option>${optsOf(f).map(o=>`<option value="${o[0]}" ${v===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  else if(f.t==='radio'||f.t==='checks'){
+    group=true; const multi=f.t==='checks';
+    inp=optsOf(f).map(o=>{
+      const on=multi?(v||[]).includes(o[0]):v===o[0];
+      return `<label class="opt"><input type="${multi?'checkbox':'radio'}" ${multi?'data-multi="1"':`name="${f.k}"`} ${A} value="${o[0]}" ${on?'checked':''}><span>${esc(o[1])}${o[2]?`<small>${esc(o[2])}</small>`:''}</span></label>`;
+    }).join('');
+  } else {
+    const type=f.t==='money'?'text':f.t;
+    const mode=f.t==='money'?'inputmode="decimal"':f.mode?`inputmode="${f.mode}"`:'';
+    const lim=f.t==='date'?`max="${todayISO()}" min="${yearsAgo(15)}"`:'';
+    const list=f.list?`list="dl_${f.k}"`:'';
+    inp=`<input type="${type}" id="${id}" ${A} ${D} ${mode} ${lim} ${list} ${f.ac?`autocomplete="${f.ac}"`:'autocomplete="off"'} value="${esc(v)}" placeholder="${esc(f.ph||'')}">`;
+    if(f.list) inp+=`<datalist id="dl_${f.k}">${f.list.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+  }
+  const label=group
+    ?`<span class="l" id="lbl_${f.k}">${esc(f.l)}${f.req?' <span class="req" aria-hidden="true">*</span>':''}</span><div role="${f.t==='radio'?'radiogroup':'group'}" aria-labelledby="lbl_${f.k}">${inp}</div>`
+    :`<label class="l" for="${id}">${esc(f.l)}${f.req?' <span class="req" aria-hidden="true">*</span>':''}</label>${inp}`;
+  let preview='';
+  if(f.k==='defect'){
+    const lg=legalizeDefect(v);
+    preview=`<div class="legal-prev" id="defectPreview"${lg.full?'':' hidden'}><b>Как это прозвучит в претензии:</b><span>${lg.full?esc('«...'+lg.full+'»'):''}</span></div>`;
+  }
+  return `<div class="field" id="fld_${f.k}">${label}${f.hint?`<div class="hint" id="hint_${f.k}">${esc(f.hint)}</div>`:''}${preview}<div class="err" id="err_${f.k}" role="alert"></div></div>`;
+}
+function warnings(){
+  let w=''; const today=todayISO();
+  if(step===1){
+    if(d.receivedDate&&d.warranty&&d.warranty!=='warranty'&&d.receivedDate<yearsAgo(2))
+      w+=`<div class="warn"><b>С момента получения товара прошло больше двух лет.</b> Если гарантия не действует, продавец уже не отвечает за недостатки (ст. 19 Закона). При существенном недостатке можно требовать бесплатного ремонта у изготовителя или импортёра в пределах срока службы товара (п. 6 ст. 19 Закона) — этот конструктор для такого случая не подходит.</div>`;
+    else if(d.warranty==='nowarranty'||d.warranty==='expired')
+      w+=`<div class="info">Без действующей гарантии требование можно заявить в течение двух лет со дня получения товара, но доказать, что недостаток возник до передачи товара, должен покупатель (п. 6 ст. 18, п. 5 ст. 19 Закона). Если продавец откажет, понадобится заключение независимой экспертизы.</div>`;
+    else if(d.warranty==='warranty')
+      w+=`<div class="okbox">Пока действует гарантия, доказывать вашу вину должен продавец — в том числе за свой счёт проводить экспертизу (п. 5 и 6 ст. 18 Закона).</div>`;
+  }
+  if(step===2&&d.complex==='yes'&&d.receivedDate){
+    const n=daysBetween(d.receivedDate,today);
+    if(n>15&&['refund','replace'].includes(d.demand))
+      w+=`<div class="warn">С получения товара прошло ${n} дн. Для технически сложного товара после 15 дней вернуть деньги или заменить товар можно только в трёх случаях: существенный недостаток, ремонт дольше 45 дней или простой в ремонтах более 30 дней за год гарантии. Если ни один не подходит — выберите ремонт.</div>`;
+    else if(n<=15)
+      w+=`<div class="okbox">С получения товара прошло не более 15 дней (осталось ${15-n} дн.) — можно требовать возврата денег или замены при любом недостатке. Не затягивайте с отправкой претензии.</div>`;
+  }
+  return w;
+}
+function paintStep(){
+  const S=STEPS[step];
+  $('#stepBox').innerHTML=`<h2 id="stepTitle" tabindex="-1">${esc(S.title)}</h2><p class="lead">${esc(S.lead)}</p>${warnings()}${S.fields.filter(vis).map(fieldHTML).join('')}`;
+}
+function scrollToWizard(){
+  $('#v-wizard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function render(focus){
+  $('#stepper').innerHTML=STEPS.map((s,i)=>
+    `<li class="${i<=step?'done':''} ${i===step?'cur':''}"><button type="button" data-step="${i}" ${i>maxStep?'disabled':''} ${i===step?'aria-current="step"':''}><span class="bar"></span><span class="lbl">${i+1}. ${esc(s.short)}</span></button></li>`).join('');
+  paintStep();
+  $('#back').disabled=step===0;
+  const rec=editingId&&getHistory().find(x=>x.id===editingId);
+  $('#next').textContent=step===STEPS.length-1?(rec?'Обновить претензию':'Сформировать претензию'):'Далее →';
+  $('#editNote').hidden=!rec;
+  if(rec) $('#editNote').innerHTML=`Вы редактируете претензию от ${fmt(rec.claimDate||rec.created.slice(0,10))} — «${esc(rec.product)}». Изменения обновят её, а не создадут новую.`;
+  const empty=!d.product&&!d.seller&&!d.fullName;
+  $('#sampleRow').hidden=!empty;
+  if(focus){scrollToWizard();$('#stepTitle').focus({preventScroll:true});}
+}
+function rerender(){
+  const a=document.activeElement, k=a&&a.dataset?a.dataset.k:null, val=a?a.value:null, group=a&&(a.type==='radio'||a.type==='checkbox');
+  const y=window.scrollY; paintStep();
+  if(k){const el=$('#stepBox').querySelector(group?`[data-k="${k}"][value="${val}"]`:`[data-k="${k}"]`); if(el) el.focus({preventScroll:true});}
+  window.scrollTo(0,y);
+}
+let savedTimer;
+function saveDraft(){
+  const ok=store.set('draft',d);
+  $('#saved').textContent=ok?'Черновик сохранён':'Браузер запретил хранение — черновик не сохранится';
+  clearTimeout(savedTimer); savedTimer=setTimeout(()=>$('#saved').textContent='',1800);
+}
+function onInput(e){
+  const el=e.target, k=el.dataset.k; if(!k) return;
+  if(el.dataset.multi){
+    const set=new Set(d[k]||[]); el.checked?set.add(el.value):set.delete(el.value); d[k]=[...set];
+  } else d[k]=el.value;
+  saveDraft();
+  if(k==='defect'){
+    const pv=$('#defectPreview');
+    if(pv){
+      const lg=legalizeDefect(d.defect);
+      pv.hidden=!lg.full;
+      if(lg.full) pv.querySelector('span').textContent='«...'+lg.full+'»';
+    }
+  }
+  const f=ALL_FIELDS.find(x=>x.k===k);
+  if($('#fld_'+k)?.classList.contains('invalid')) markField(f);
+  if(e.type==='change'&&DEPS.includes(k)) rerender();
+}
+$('#stepBox').addEventListener('input',onInput);
+$('#stepBox').addEventListener('change',onInput);
+$('#stepBox').addEventListener('click',e=>{
+  const chip=e.target.closest('button[data-loss]'); if(!chip) return;
+  const item=LOSS_CHIPS[Number(chip.dataset.loss)]; if(!item) return;
+  const curVal=String(d.losses||'').trim().replace(/[.;,\s]+$/,'');
+  if(curVal.toLowerCase().includes(item[1].toLowerCase())){toast('Этот пункт уже добавлен');return;}
+  d.losses=curVal?curVal+'; '+item[1]:item[1];
+  const inp=$('#f_losses');
+  if(inp){inp.value=d.losses; inp.focus();}
+  saveDraft();
+  const f=ALL_FIELDS.find(x=>x.k==='losses');
+  if($('#fld_losses')?.classList.contains('invalid')) markField(f);
+});
+
+/* ============ ВАЛИДАЦИЯ ============ */
+function checkConsent(){
+  const ok=!!d.pdConsent;
+  const bar=$('#pdBar'), er=$('#err_pd');
+  if(bar) bar.classList.toggle('invalid',!ok);
+  if(er) er.textContent=ok?'':'Подтвердите согласие на обработку персональных данных, чтобы продолжить';
+  if(!ok&&bar){
+    bar.scrollIntoView({behavior:'smooth',block:'center'});
+    $('#pdConsent')?.focus({preventScroll:true});
+  }
+  return ok;
+}
+function syncConsentUI(){
+  const cb=$('#pdConsent');
+  if(cb) cb.checked=!!d.pdConsent;
+  if(d.pdConsent){$('#pdBar')?.classList.remove('invalid'); const er=$('#err_pd'); if(er) er.textContent='';}
+}
+function fieldError(f){
+  if(f.t==='note'||f.t==='lossesGuide'||f.t==='subhead'||!vis(f)) return '';
+  const v=d[f.k], s=Array.isArray(v)?'':String(v??'').trim(), today=todayISO();
+  if(f.req&&s==='') return f.t==='radio'||f.t==='select'?'Выберите вариант':'Заполните это поле';
+  if(s==='') return '';
+  if(f.t==='money'){
+    const n=num(s);
+    if(Number.isNaN(n)||!/^[\d\s\u00a0]+([.,]\d{1,2})?$/.test(s)) return 'Введите сумму цифрами, например 12990 или 12990,50';
+    if(n<=0) return 'Сумма должна быть больше нуля';
+    if(n>1e9) return 'Слишком большая сумма — проверьте, нет ли лишних цифр';
+    if(f.k==='discountAmount'&&n>=num(d.price)) return 'Сумма уменьшения должна быть меньше цены товара. Чтобы вернуть всю сумму, выберите «Вернуть деньги»';
+  }
+  if(f.t==='date'){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return 'Укажите дату';
+    if(s>today) return 'Дата не может быть в будущем';
+    if(s<yearsAgo(15)) return 'Проверьте год';
+    if(f.k==='defectDate'&&d.receivedDate&&s<d.receivedDate) return 'Недостаток не мог быть обнаружен раньше получения товара';
+  }
+  if(f.k==='defect'&&s.length<10) return 'Опишите недостаток чуть подробнее';
+  if(f.k==='sellerInn'&&!/^(\d{10}|\d{12}|\d{13}|\d{15})$/.test(s.replace(/\s/g,''))) return 'ИНН — 10 или 12 цифр, ОГРН — 13, ОГРНИП — 15';
+  if(f.k==='passportSeriesNum'&&!/^\d{10}$/.test(s.replace(/[\s-]/g,''))) return 'Укажите 10 цифр: 4 цифры серии и 6 цифр номера (например, 4510 123456)';
+  if(f.k==='buyerInn'&&!/^\d{12}$/.test(s.replace(/\s/g,''))) return 'ИНН физического лица должен состоять ровно из 12 цифр';
+  if(f.k==='fullName'&&s.split(/\s+/).length<2) return 'Укажите как минимум фамилию и имя';
+  if(f.k==='phone'){const n=s.replace(/\D/g,'').length; if(n<10||n>15) return 'Проверьте номер телефона — должно быть 10–15 цифр';}
+  if(f.k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return 'Проверьте e-mail';
+  return '';
+}
+function markField(f){
+  const msg=fieldError(f), fe=$('#fld_'+f.k), er=$('#err_'+f.k);
+  if(fe){
+    fe.classList.toggle('invalid',!!msg); er.textContent=msg;
+    fe.querySelectorAll('[data-k]').forEach(el=>msg?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid'));
+  }
+  return msg;
+}
+function validateStep(){
+  let first=null;
+  STEPS[step].fields.forEach(f=>{if(markField(f)&&!first) first=$('#fld_'+f.k)});
+  if(first){
+    first.scrollIntoView({behavior:'smooth',block:'center'});
+    const el=first.querySelector('[data-k]'); if(el) el.focus({preventScroll:true});
+  }
+  return !first;
+}
+const firstInvalidStep=()=>STEPS.findIndex(s=>s.fields.some(f=>fieldError(f)));
+
+/* ============ ТЕКСТ ПРЕТЕНЗИИ ============ */
+function buildClaim(d,claimISO){
+  const dm=DEM[d.demand], B=[], ex=activeExtras(d), ev=d.evidence||[];
+  const n=daysBetween(d.receivedDate,claimISO), mp=unquote(d.marketplace), price=num(d.price);
+  const inn=String(d.sellerInn||'').replace(/\s/g,'');
+
+  B.push({r:`Кому: ${d.seller.trim()}${inn?` (${inn.length>12?'ОГРН':'ИНН'} ${inn})`:''}`});
+  if((d.sellerAddr||'').trim()) B.push({r:`Адрес: ${d.sellerAddr.trim()}`});
+  if(mp) B.push({r:`Копия: оператору платформы «${mp}»`});
+  B.push({r:`От: ${d.fullName.trim()}`});
+  const passDigits=String(d.passportSeriesNum||'').replace(/[\s-]/g,'');
+  const passBy=String(d.passportIssuedBy||'').trim().replace(/^выдан(?:о)?\s+/i,'');
+  if(passDigits||passBy){
+    const passNum=passDigits.length===10?`серия ${passDigits.slice(0,4)} № ${passDigits.slice(4)}`:String(d.passportSeriesNum||'').trim();
+    B.push({r:`Паспорт: ${[passNum,passBy?`выдан ${passBy}`:''].filter(Boolean).join(', ')}`});
+  }
+  const bInn=String(d.buyerInn||'').replace(/\s/g,'');
+  if(bInn) B.push({r:`ИНН: ${bInn}`});
+  B.push({r:`Адрес: ${d.address.trim()}`});
+  B.push({r:`Тел.: ${d.phone.trim()}${(d.email||'').trim()?`, e-mail: ${d.email.trim()}`:''}`});
+  B.push({h:'ПРЕТЕНЗИЯ'});
+  B.push({sub:dm.title});
+
+  B.push({p:`${fmt(d.receivedDate)} мной получен товар «${unquote(d.product)}»${(d.orderNo||'').trim()?` (заказ № ${d.orderNo.trim().replace(/^№\s*/,'')})`:''}, приобретённый дистанционным способом${mp?` с использованием платформы «${mp}»`:''}. Продавец товара — ${d.seller.trim()}. Стоимость товара составила ${moneyW(price)} и оплачена мной полностью. Товар приобретён для личных нужд, не связанных с предпринимательской деятельностью, поэтому к отношениям сторон применяется ${LAW}.`});
+
+  const W={
+    warranty:' Недостаток обнаружен в течение гарантийного срока. В силу п. 6 ст. 18 Закона продавец отвечает за недостатки товара, если не докажет, что они возникли после передачи товара потребителю вследствие нарушения потребителем правил использования, хранения или транспортировки товара, действий третьих лиц или непреодолимой силы.',
+    nowarranty:' Гарантийный срок на товар не установлен; недостаток обнаружен в разумный срок, в пределах двух лет со дня передачи товара (п. 1 ст. 19 Закона). Недостаток возник до передачи товара потребителю или по причинам, возникшим до этого момента (п. 6 ст. 18 Закона).',
+    expired:' Гарантийный срок на товар истёк, однако недостаток обнаружен в пределах двух лет со дня передачи товара, поэтому требование заявлено правомерно (п. 5 ст. 19 Закона). Недостаток возник до передачи товара потребителю или по причинам, возникшим до этого момента.'
+  };
+  const lg=legalizeDefect(d.defect);
+  B.push({p:`${fmt(d.defectDate)} в процессе эксплуатации (осмотра) товара мной ${lg.full} Товар использовался строго по назначению, правила его эксплуатации, хранения и транспортировки не нарушались.${W[d.warranty]||''}`});
+
+  if(d.complex==='yes'&&['refund','replace'].includes(d.demand)){
+    if(n<=15) B.push({p:'Товар относится к технически сложным (Перечень, утверждённый Постановлением Правительства РФ от 10.11.2011 № 924). Требование заявлено в течение 15 дней со дня передачи товара, поэтому подлежит удовлетворению независимо от характера недостатка (п. 1 ст. 18 Закона).'});
+    else B.push({p:`Товар относится к технически сложным (Перечень, утверждённый Постановлением Правительства РФ от 10.11.2011 № 924). ${GROUND[d.significant]||GROUND.unknown}`});
+  }
+
+  B.push({p:`На основании изложенного, руководствуясь ${dm.law}, ТРЕБУЮ:`});
+  const req=[`${dm.text(d)} — ${dm.term}`];
+  let total=d.demand==='refund'?price:d.demand==='discount'?num(d.discountAmount):0, sums=total?1:0;
+  if(ex.includes('priceDiff')) req.push(d.complex==='yes'
+    ?'возместить разницу между ценой товара, установленной договором, и ценой аналогичного по техническим и эксплуатационным характеристикам товара, обладающего такой же степенью износа и того же года выпуска, на момент добровольного удовлетворения настоящего требования (п. 4 ст. 24 Закона)'
+    :'возместить разницу между ценой товара, установленной договором, и ценой соответствующего товара на момент добровольного удовлетворения настоящего требования (п. 4 ст. 24 Закона)');
+  if(ex.includes('loaner')) req.push(d.demand==='repair'
+    ?'на период ремонта в трёхдневный срок безвозмездно предоставить мне товар длительного пользования, обладающий такими же основными потребительскими свойствами, обеспечив его доставку за свой счёт (п. 2 ст. 20 Закона)'
+    :'если для замены потребуется более семи дней — в течение трёх дней безвозмездно предоставить мне во временное пользование на период замены товар длительного пользования, обладающий такими же основными потребительскими свойствами, обеспечив его доставку за свой счёт (п. 1 ст. 21 Закона)');
+  if(ex.includes('losses')){
+    const lt=lowerFirst(sentence(d.losses));
+    const lawRefs=['п. 1 ст. 18 Закона'];
+    if(/(кредит|рассрочк|процент)/i.test(lt)) lawRefs.push('п. 5, 6 ст. 24 Закона');
+    if(/(ущерб|имуществ|протечк|затопл)/i.test(lt)) lawRefs.push('ст. 14 Закона');
+    lawRefs.push('ст. 15 ГК РФ');
+    req.push(`возместить убытки, причинённые продажей товара ненадлежащего качества (${lt}), в размере ${moneyW(num(d.lossesSum))} (${lawRefs.join(', ')})`);
+    total+=num(d.lossesSum); sums++;
+  }
+  if(ex.includes('moral')){req.push(`компенсировать моральный вред, причинённый нарушением моих прав потребителя, в размере ${moneyW(num(d.moralSum))} (ст. 15 Закона)`);total+=num(d.moralSum);sums++;}
+  B.push({ol:req.map((x,i)=>x[0].toUpperCase()+x.slice(1)+(i<req.length-1?';':'.'))});
+  if(sums>1) B.push({p:`Общая сумма денежных требований${ex.includes('priceDiff')?' (без учёта разницы в цене)':''} — ${moneyW(total)}.`});
+
+  if(needsMoney(d)) B.push({p:d.payout==='details'
+    ?`Причитающиеся мне денежные средства прошу перечислить по следующим реквизитам: ${sentence(d.requisites)}.`
+    :`Причитающиеся мне денежные средства прошу перечислить тем же способом, которым был оплачен товар${mp?`, в том числе с использованием платформы «${mp}»`:''}.`});
+
+  if(d.demand==='discount')
+    B.push({p:'Товар остаётся у меня; при необходимости он будет предоставлен Вам для проверки качества.'});
+  else if(d.ret==='self')
+    B.push({p:`Товар с недостатком будет направлен Вам после получения сведений об адресе и способе его передачи. Расходы на пересылку товара прошу возместить (п. 1 ст. 18 Закона, ст. 15 ГК РФ).`});
+  else
+    B.push({p:d.demand==='refund'
+      ?`Товар с недостатком будет возвращён по Вашему требованию и за Ваш счёт (п. 1 ст. 18 Закона). Прошу сообщить способ и адрес возврата${mp?', в том числе возможность возврата через пункт выдачи заказов платформы':''}.`
+      :`Прошу организовать приём товара для ${d.demand==='repair'?'устранения недостатка':'замены'} и сообщить способ и адрес его передачи. Расходы, связанные с доставкой товара продавцу, прошу принять на себя либо возместить мне (п. 1, п. 7 ст. 18 Закона).`});
+
+  if(mp) B.push({p:`Товар приобретён с использованием посреднической цифровой платформы «${mp}», поэтому в соответствии с п. 3.1 ст. 18 Закона настоящие требования предъявляются продавцу в том числе на указанной платформе.${d.demand==='refund'?' Оператор платформы обязан обеспечить возможность возврата с её использованием денежных средств, уплаченных за товар через платформу, а если товар доставлялся с использованием логистической инфраструктуры оператора — возможность возврата товара продавцу.':''}`});
+
+  if(ex.includes('expertise')||(d.significant==='unknown'&&n>15&&d.complex==='yes'&&['refund','replace'].includes(d.demand)))
+    B.push({p:'О дате, времени и месте проверки качества (экспертизы) товара прошу уведомить меня заблаговременно: намереваюсь участвовать в ней лично (п. 5 ст. 18 Закона).'});
+
+  B.push({p:`В случае отказа в удовлетворении требований или оставления претензии без ответа мне придётся обратиться в суд с иском о защите прав потребителя и дополнительно потребовать взыскания: неустойки в размере 1 % цены товара за каждый день просрочки в пределах суммы, уплаченной за товар (п. 1 ст. 23 Закона);${ex.includes('moral')?'':' компенсации морального вреда (ст. 15 Закона);'} штрафа в размере 50 % от присуждённой судом суммы за несоблюдение требований потребителя в добровольном порядке (п. 6 ст. 13 Закона); судебных расходов. Также оставляю за собой право обратиться с жалобой в Роспотребнадзор.`});
+  B.push({p:`Ответ на претензию прошу направить в письменной форме по указанному выше адресу${(d.email||'').trim()?`, а также на электронную почту ${d.email.trim()}`:''}.`});
+
+  const att=Object.keys(EVID).filter(k=>ev.includes(k)).map(k=>EVID[k]);
+  if(ex.includes('losses')) att.push('Документы, подтверждающие размер убытков');
+  if(att.length){B.push({lbl:'Приложения:'});B.push({ol:att.map((x,i)=>x+(i<att.length-1?';':'.'))});}
+  B.push({sig:[`Дата: ${fmt(claimISO)}`,`Подпись: ______________ / ${initials(d.fullName)}`]});
+  return B;
+}
+function blocksHTML(B){
+  return B.map(b=>{
+    if(b.r!==undefined) return `<p class="r">${esc(b.r)}</p>`;
+    if(b.h) return `<h3>${esc(b.h)}</h3>`;
+    if(b.sub) return `<p class="sub">${esc(b.sub)}</p>`;
+    if(b.p) return `<p>${esc(b.p)}</p>`;
+    if(b.lbl) return `<p class="lbl">${esc(b.lbl)}</p>`;
+    if(b.ol) return `<ol>${b.ol.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+    if(b.sig) return `<p class="sig"><span>${esc(b.sig[0])}</span><span>${esc(b.sig[1])}</span></p>`;
+    return '';
+  }).join('');
+}
+function blocksText(B){
+  return B.map(b=>{
+    if(b.r!==undefined) return b.r;
+    if(b.h) return '\n'+b.h;
+    if(b.sub) return b.sub+'\n';
+    if(b.p) return b.p+'\n';
+    if(b.lbl) return b.lbl;
+    if(b.ol) return b.ol.map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n';
+    if(b.sig) return '\n'+b.sig.join('\n');
+    return '';
+  }).join('\n');
+}
+function blocksDoc(B){
+  const body=B.map(b=>{
+    if(b.r!==undefined) return `<p style="margin:0 0 2pt 8cm;text-indent:0;text-align:left">${esc(b.r)}</p>`;
+    if(b.h) return `<p style="text-align:center;text-indent:0;font-size:14pt;font-weight:bold;letter-spacing:2pt;margin:18pt 0 2pt">${esc(b.h)}</p>`;
+    if(b.sub) return `<p style="text-align:center;text-indent:0;font-style:italic;margin:0 0 14pt">${esc(b.sub)}</p>`;
+    if(b.p) return `<p>${esc(b.p)}</p>`;
+    if(b.lbl) return `<p style="text-indent:0;font-weight:bold">${esc(b.lbl)}</p>`;
+    if(b.ol) return `<ol>${b.ol.map(x=>`<li style="text-align:justify">${esc(x)}</li>`).join('')}</ol>`;
+    if(b.sig) return `<table width="100%" style="margin-top:22pt;border-collapse:collapse"><tr><td style="font-size:12pt">${esc(b.sig[0])}</td><td style="font-size:12pt;text-align:right">${esc(b.sig[1])}</td></tr></table>`;
+    return '';
+  }).join('\n');
+  return '\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Претензия</title>'
+    +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'
+    +'<style>@page{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.35}p{margin:0 0 6pt;text-align:justify;text-indent:1.25cm}ol{margin:0 0 6pt}</style></head><body>'
+    +body+'</body></html>';
+}
+function chatMessage(rec){
+  const x=rec.data||{}, dm=DEM[rec.demand];
+  return `Здравствуйте! Направляю претензию ${dm?dm.title:''} — товар «${unquote(rec.product)}»${(x.orderNo||'').trim()?`, заказ № ${x.orderNo.trim().replace(/^№\s*/,'')}`:''}. Текст претензии — во вложении. Прошу подтвердить её получение и передать продавцу (${rec.seller}). Срок удовлетворения требования по Закону о защите прав потребителей — ${dm?dm.short:'установлен законом'} со дня получения претензии.${x.fullName?'\n'+x.fullName.trim():''}`;
+}
+
+/* ============ СРОКИ И НЕУСТОЙКА ============ */
+function deadlineOf(rec){
+  if(!rec.sentDate||!rec.days) return null;
+  const x=pd(rec.sentDate); x.setDate(x.getDate()+rec.days);
+  if(x.getDay()===6) x.setDate(x.getDate()+2); else if(x.getDay()===0) x.setDate(x.getDate()+1);
+  return iso(x);
+}
+function tracking(rec){
+  const dl=deadlineOf(rec);
+  if(!dl) return {dl:null,left:null,late:0,penalty:0};
+  const left=daysBetween(todayISO(),dl), late=left<0?-left:0, price=Number(rec.price)||0;
+  return {dl,left,late,penalty:Math.min(price,Math.round(price*late)/100)};
+}
+function trackHTML(rec){
+  const closed=rec.status==='resolved';
+  if(!rec.days) return rec.deadline?`<span class="badge none">ответ до ${esc(rec.deadline)}</span>`:'';
+  if(!rec.sentDate) return `<span class="badge none">дата вручения не указана</span>`;
+  const t=tracking(rec);
+  if(closed) return `<span class="badge ok">срок был до ${fmt(t.dl)}</span>`;
+  if(t.late) return `<span class="badge late">просрочено на ${t.late} ${plural(t.late,['день','дня','дней'])} (срок был до ${fmt(t.dl)})</span>`;
+  return `<span class="badge wait">ответ до ${fmt(t.dl)} — ${t.left===0?'сегодня последний день':'осталось '+t.left+' '+plural(t.left,['день','дня','дней'])}</span>`;
+}
+function penaltyHTML(rec){
+  const t=tracking(rec);
+  if(!t.late||rec.status==='resolved'||!rec.price) return '';
+  const cap=t.penalty>=Number(rec.price);
+  return `<div class="pen">Неустойка на сегодня: <b>${money(t.penalty)}</b> — 1 % от ${money(rec.price)} × ${t.late} ${plural(t.late,['день','дня','дней'])}${cap?'; достигнут предел — сумма, уплаченная за товар':''} (п. 1 ст. 23 Закона). Её можно потребовать в суде вместе со штрафом 50 %.</div>`;
+}
+
+/* ============ ЭКРАН РЕЗУЛЬТАТА ============ */
+function paintTrack(){
+  const rec=cur; if(!rec) return;
+  const inp=$('#sentDate');
+  if(document.activeElement!==inp) inp.value=rec.sentDate||'';
+  inp.max=todayISO();
+  inp.closest('.card').hidden=!rec.days;
+  const dm=DEM[rec.demand];
+  $('#trackRes').innerHTML=rec.sentDate?trackHTML(rec)+penaltyHTML(rec):`Срок по закону: ${dm?esc(dm.short):''} со дня вручения.`;
+}
+function showResult(rec){
+  cur=rec;
+  const x=rec.data||{}, mp=unquote(rec.marketplace||x.marketplace), dm=DEM[rec.demand], nowar=x.warranty&&x.warranty!=='warranty';
+  $('#doc').innerHTML=blocksHTML(rec.blocks);
+  $('#btnEdit').hidden=!rec.data;
+  $('#nextSteps').innerHTML=`
+    <li><b>Подпишите претензию.</b> Распечатайте и подпишите от руки, затем отсканируйте или сфотографируйте. Один экземпляр оставьте себе.</li>
+    <li><b>Отправьте продавцу и сохраните подтверждение.</b> ${mp
+      ?`Подайте требование через раздел возврата или обращений по заказу в личном кабинете «${esc(mp)}» и приложите файл: с 1 октября 2026 г. оператор платформы обязан обеспечить возможность предъявить требование продавцу прямо на платформе (п. 3.1 ст. 18 Закона). Запишите номер обращения.`
+      :'Направьте претензию на e-mail продавца или через форму обратной связи на сайте магазина.'}
+      Для надёжности продублируйте <b>заказным письмом с описью вложения и уведомлением о вручении</b> на юридический адрес продавца — это докажет дату получения.</li>
+    <li><b>Укажите дату вручения</b> в блоке «Контроль срока ответа» выше — сервис покажет крайний срок${dm?` (${esc(dm.short)})`:''} и посчитает неустойку, если продавец его нарушит.</li>
+    <li><b>Сохраните доказательства:</b> товар, упаковку и комплектацию, чек, фото и видео недостатка, скриншоты карточки товара и всей переписки.</li>
+    <li><b>Проверка качества.</b> Продавец вправе попросить товар на проверку — передавайте его по акту с описанием внешнего вида и недостатка и участвуйте в проверке. ${nowar?'Гарантия не действует, поэтому при отказе продавца закажите независимую экспертизу: её стоимость можно взыскать как убытки.':'При споре о причинах недостатка экспертизу обязан провести и оплатить продавец (п. 5 ст. 18 Закона).'}</li>
+    <li><b>Если продавец отказал или молчит:</b> подайте жалобу в Роспотребнадзор (через Госуслуги) и иск в суд по месту своего жительства (ст. 17 Закона). При цене иска до 100 000 ₽ — мировому судье, выше — в районный суд; госпошлина при цене иска до 1 млн ₽ не уплачивается. В суде можно дополнительно взыскать неустойку (1 % в день, но не больше цены товара), штраф 50 % и компенсацию морального вреда. Результат отметьте во вкладке «Мои претензии».</li>`;
+  paintTrack();
+  show('result');
+}
+function saveRec(rec){
+  const h=getHistory(), i=h.findIndex(x=>x.id===rec.id);
+  if(i>=0) h[i]=rec; else h.unshift(rec);
+  store.set('history',h); paintCount();
+}
+function generate(){
+  const dm=DEM[d.demand], today=todayISO(), h=getHistory();
+  const old=editingId&&h.find(x=>x.id===editingId);
+  const rec={
+    id:old?old.id:Date.now(), created:old?old.created:new Date().toISOString(), updated:new Date().toISOString(),
+    claimDate:today, product:d.product.trim(), seller:d.seller.trim(), marketplace:unquote(d.marketplace), demand:d.demand,
+    price:num(d.price), days:dm.days, status:old?old.status:'sent', sentDate:old?old.sentDate||null:null,
+    data:clone(d), blocks:buildClaim(d,today)
+  };
+  saveRec(rec); editingId=rec.id; store.set('editing',editingId);
+  showResult(rec);
+}
+
+/* ============ СОГЛАСИЕ НА ОБРАБОТКУ ПДн ============ */
+function openPdModal(){
+  const m=$('#pdModal');
+  if(m.showModal) m.showModal(); else m.setAttribute('open','');
+}
+function closePdModal(){
+  const m=$('#pdModal');
+  if(m.close) m.close(); else m.removeAttribute('open');
+}
+$('#btnPdOpen').onclick=openPdModal;
+$('#btnPdFooter').onclick=openPdModal;
+$('#pdCloseX').onclick=closePdModal;
+$('#pdCloseBtn').onclick=closePdModal;
+$('#pdModal').addEventListener('click',e=>{if(e.target===$('#pdModal')) closePdModal();});
+$('#pdAcceptBtn').onclick=()=>{
+  d.pdConsent=true; syncConsentUI(); saveDraft(); closePdModal();
+  toast('Согласие на обработку персональных данных подтверждено');
+};
+$('#pdConsent').addEventListener('change',e=>{
+  d.pdConsent=e.target.checked; syncConsentUI(); saveDraft();
+});
+
+/* ============ КНОПКИ ============ */
+$('#btnStart').onclick=()=>{
+  scrollToWizard();
+  setTimeout(()=>{const el=$('#stepBox').querySelector('[data-k]'); if(el) el.focus({preventScroll:true});},320);
+};
+$('#logoHome').onclick=()=>{show('wizard');render(false);window.scrollTo({top:0,behavior:'smooth'});};
+$('#wizForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!checkConsent()) return;
+  if(!validateStep()) return;
+  if(step<STEPS.length-1){step++;maxStep=Math.max(maxStep,step);render(true);return;}
+  const bad=firstInvalidStep();
+  if(bad>=0){step=bad;render(true);validateStep();return;}
+  generate();
+});
+$('#back').onclick=()=>{if(step>0){step--;render(true);}};
+$('#stepper').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-step]'); if(!b) return;
+  const to=Number(b.dataset.step);
+  if(to>step&&(!checkConsent()||!validateStep())) return;
+  step=to; render(true);
+});
+$('#btnSample').onclick=()=>{
+  const ago=n=>{const x=new Date();x.setDate(x.getDate()-n);return iso(x)};
+  d=blank({pdConsent:true,product:'Смартфон Xiaomi Redmi Note 12, 128 ГБ',orderNo:'45871236-0042',receivedDate:ago(9),price:'18990',marketplace:'Ozon',
+    seller:'ООО «Ромашка»',sellerInn:'7701234567',sellerAddr:'125009, г. Москва, ул. Тверская, д. 1, оф. 10; info@romashka.example',
+    defect:'экран самопроизвольно гаснет во время работы, телефон перезагружается несколько раз в день',defectDate:ago(3),
+    warranty:'warranty',complex:'yes',evidence:['order','photo','video','chat'],demand:'refund',extras:['moral'],moralSum:'3000',
+    ret:'seller',payout:'card',fullName:'Иванова Мария Сергеевна',address:'630099, г. Новосибирск, ул. Ленина, д. 5, кв. 12',
+    phone:'+7 913 000-00-00',email:'ivanova@example.com',
+    passportSeriesNum:'5015 482910',passportIssuedBy:'ГУ МВД России по Новосибирской области, 14.06.2019, код подразделения 540-001',buyerInn:'540123456789'});
+  syncConsentUI(); saveDraft(); maxStep=STEPS.length-1; step=0; render(true);
+  toast('Пример заполнен — пролистайте шаги и замените данные своими');
+};
+function resetDraft(keepContacts){
+  d=blank(keepContacts?{pdConsent:!!d.pdConsent,fullName:d.fullName,address:d.address,phone:d.phone,email:d.email,
+    passportSeriesNum:d.passportSeriesNum,passportIssuedBy:d.passportIssuedBy,buyerInn:d.buyerInn}:null);
+  editingId=null; store.set('editing',null); store.set('draft',d); syncConsentUI(); step=0; maxStep=0; show('wizard'); render(true);
+}
+$('#btnClear').onclick=async()=>{if(await ask('Очистить все введённые ответы? Уже созданные претензии останутся во вкладке «Мои претензии».','Очистить')) resetDraft(false)};
+$('#btnNew').onclick=async()=>{if(await ask('Начать новую претензию? Ваши контактные данные сохранятся, а эта претензия останется во вкладке «Мои претензии».','Начать')) resetDraft(true)};
+$('#btnEdit').onclick=()=>{
+  if(!cur||!cur.data) return;
+  d=blank(clone(cur.data)); if(d.pdConsent===undefined) d.pdConsent=true;
+  editingId=cur.id; store.set('editing',editingId); store.set('draft',d); syncConsentUI();
+  step=0; maxStep=STEPS.length-1; show('wizard'); render(true);
+};
+$('#btnPdf').onclick=()=>{
+  const t=document.title; document.title=fileName(cur);
+  window.print(); setTimeout(()=>document.title=t,1000);
+};
+$('#btnTxt').onclick=()=>download(fileName(cur)+'.txt','\ufeff'+blocksText(cur.blocks).replace(/\n/g,'\r\n'),'text/plain;charset=utf-8');
+$('#btnDoc').onclick=()=>download(fileName(cur)+'.doc',blocksDoc(cur.blocks),'application/msword');
+$('#btnCopy').onclick=async()=>toast(await copyText(blocksText(cur.blocks))?'Текст претензии скопирован':'Не удалось скопировать — выделите текст вручную');
+$('#btnChat').onclick=async()=>toast(await copyText(chatMessage(cur))?'Сообщение для чата продавца или площадки скопировано':'Не удалось скопировать');
+$('#sentDate').addEventListener('change',e=>{
+  if(!cur) return;
+  const v=e.target.value;
+  if(v&&!/^[12]\d{3}-\d{2}-\d{2}$/.test(v)) return;
+  if(v&&v>todayISO()){toast('Дата вручения не может быть в будущем');e.target.value=cur.sentDate||'';return;}
+  cur.sentDate=v||null; saveRec(cur); paintTrack();
+});
+
+/* ============ ИСТОРИЯ И МЕТРИКИ ============ */
+const STATUS={sent:'В работе',resolved:'Решено без суда',refused:'Отказ / нет ответа',court:'Жалоба или суд'};
+function paintCount(){
+  const n=getHistory().length, el=$('#histCount');
+  el.hidden=!n; el.textContent=n;
+}
+function renderStats(h){
+  const decided=h.filter(x=>['resolved','refused','court'].includes(x.status)).length;
+  const resolved=h.filter(x=>x.status==='resolved').length;
+  const overdue=h.filter(x=>x.status==='sent'&&tracking(x).late>0).length;
+  $('#stats').innerHTML=`
+    <div class="stat"><b>${h.length}</b><span>создано претензий</span></div>
+    <div class="stat"><b>${resolved}</b><span>решено до суда</span></div>
+    <div class="stat"><b>${decided?Math.round(resolved/decided*100)+'%':'—'}</b><span>доля досудебных решений</span></div>
+    <div class="stat"><b style="${overdue?'color:var(--err)':''}">${overdue}</b><span>срок ответа нарушен</span></div>`;
+}
+function renderHistory(){
+  const h=getHistory();
+  renderStats(h);
+  $('#histList').innerHTML=h.length?h.map(x=>`
+    <div class="h-item" data-item="${x.id}">
+      <div class="h-top">
+        <div><b>${esc(x.product)}</b><br><small>${esc(x.seller)}${x.marketplace?' · '+esc(x.marketplace):''} · ${esc(DEM_LABEL[x.demand]||'')}${x.price?' · '+money(x.price):''} · от ${fmt(x.claimDate||String(x.created).slice(0,10))}</small></div>
+        <div data-badge="${x.id}">${trackHTML(x)}</div>
+      </div>
+      <div data-pen="${x.id}">${x.status==='sent'||x.status==='refused'||x.status==='court'?penaltyHTML(x):''}</div>
+      <div class="h-ctl">
+        ${x.days?`<label for="sd_${x.id}">Вручена:</label><input type="date" id="sd_${x.id}" data-sent="${x.id}" value="${esc(x.sentDate||'')}" max="${todayISO()}">`:''}
+        <label for="st_${x.id}">Статус:</label>
+        <select id="st_${x.id}" data-st="${x.id}">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}</select>
+        <span style="flex:1"></span>
+        <button type="button" class="btn sm" data-open="${x.id}">Открыть</button>
+        <button type="button" class="btn sm danger" data-del="${x.id}" aria-label="Удалить претензию «${esc(x.product)}»">Удалить</button>
+      </div>
+    </div>`).join(''):'<div class="card">Пока нет созданных претензий. Они появятся здесь после прохождения мастера — вместе со сроками ответа продавца.</div>';
+  $('#btnExport').disabled=!h.length;
+}
+$('#histList').addEventListener('change',e=>{
+  const st=e.target.dataset.st, sd=e.target.dataset.sent; if(!st&&!sd) return;
+  const h=getHistory(), x=h.find(i=>String(i.id)===(st||sd)); if(!x) return;
+  if(st){
+    x.status=e.target.value; store.set('history',h); renderHistory(); return;
+  }
+  const v=e.target.value;
+  if(v&&!/^[12]\d{3}-\d{2}-\d{2}$/.test(v)) return;
+  if(v&&v>todayISO()){toast('Дата вручения не может быть в будущем');e.target.value=x.sentDate||'';return;}
+  x.sentDate=v||null; store.set('history',h);
+  renderStats(h);
+  const b=$(`[data-badge="${x.id}"]`), p=$(`[data-pen="${x.id}"]`);
+  if(b) b.innerHTML=trackHTML(x);
+  if(p) p.innerHTML=x.status==='sent'||x.status==='refused'||x.status==='court'?penaltyHTML(x):'';
+});
+$('#histList').addEventListener('click',async e=>{
+  const o=e.target.dataset.open, del=e.target.dataset.del; if(!o&&!del) return;
+  const h=getHistory(), x=h.find(i=>String(i.id)===(o||del)); if(!x) return;
+  if(o) showResult(x);
+  else if(await ask(`Удалить претензию «${x.product}»? Отменить это действие нельзя.`,'Удалить')){
+    store.set('history',h.filter(i=>i.id!==x.id));
+    if(editingId===x.id){editingId=null;store.set('editing',null);}
+    paintCount(); renderHistory();
+  }
+});
+function cleanData(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)) return undefined;
+  const out={};
+  if(o.pdConsent!==undefined) out.pdConsent=!!o.pdConsent;
+  ALL_FIELDS.forEach(f=>{const v=o[f.k]; if(v===undefined||v===null) return;
+    out[f.k]=f.t==='checks'?(Array.isArray(v)?v.map(String):[]):String(v);});
+  return out;
+}
+$('#btnExport').onclick=()=>download('pretenzii-'+todayISO()+'.json',JSON.stringify({app:'pretenzia',version:2,history:getHistory()},null,2),'application/json');
+$('#btnImport').onclick=()=>$('#importFile').click();
+$('#importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  try{
+    const data=JSON.parse(await file.text());
+    const list=(Array.isArray(data)?data:data.history).filter(x=>x&&Number.isFinite(Number(x.id))&&Array.isArray(x.blocks)&&STATUS[x.status])
+      .map(x=>({...x,data:cleanData(x.data),blocks:x.blocks.filter(b=>b&&typeof b==='object'),id:Number(x.id),marketplace:String(x.marketplace||''),demand:String(x.demand||''),product:String(x.product||''),seller:String(x.seller||''),created:String(x.created||new Date().toISOString()),
+        price:Number(x.price)||0,days:Number(x.days)||0,sentDate:/^\d{4}-\d{2}-\d{2}$/.test(x.sentDate||'')?x.sentDate:null,
+        claimDate:/^\d{4}-\d{2}-\d{2}$/.test(x.claimDate||'')?x.claimDate:null}));
+    const h=getHistory(), ids=new Set(h.map(x=>x.id)), add=list.filter(x=>!ids.has(x.id));
+    store.set('history',h.concat(add).sort((a,b)=>b.id-a.id)); paintCount(); renderHistory();
+    toast(add.length?`Загружено претензий: ${add.length}`:'Новых претензий в файле нет');
+  }catch{toast('Не удалось прочитать файл — нужна резервная копия этого сервиса (.json)')}
+});
+
+/* ============ НАВИГАЦИЯ ============ */
+function show(v){
+  ['wizard','result','history'].forEach(n=>$('#v-'+n).hidden=(n!==v));
+  $('#hero').hidden=(v!=='wizard');
+  document.querySelectorAll('nav button').forEach(b=>{
+    const on=b.dataset.view===(v==='result'?'wizard':v);
+    b.classList.toggle('active',on); on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  });
+  if(v==='history') renderHistory();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.view==='wizard'){show('wizard');render(false);} else show('history');
+});
+
+{const bad=firstInvalidStep(); maxStep=bad<0?STEPS.length-1:bad;}
+syncConsentUI();
+paintCount();
+render(false);
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69673fa8d023f45',t:'MTc5NzE4MDQ3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69673fa8d023f45',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
